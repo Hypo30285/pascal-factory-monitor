@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-20T23:32:27Z",
+  "generated_utc": "2026-12-20T23:37:54Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
@@ -23,7 +23,7 @@
     "models_completed": 0,
     "models_in_progress": 3,
     "live_rate_usd_hr": 11.61,
-    "est_spend_usd": 2.0
+    "est_spend_usd": 3.05
   },
   "jobs": [
     {
@@ -35,8 +35,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.41,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 791.1,
-      "est_cost_usd": 0.97,
+      "elapsed_s": 1118.5,
+      "est_cost_usd": 1.37,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b"
       ],
@@ -51,7 +51,7 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.41,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 1675.6,
+      "elapsed_s": 2002.9,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "qwen3.6-35b-a3b"
@@ -67,7 +67,7 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.41,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 1673.9,
+      "elapsed_s": 2001.3,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "gemma-4-26b-a4b-it",
@@ -84,7 +84,7 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.41,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 1672.2,
+      "elapsed_s": 1999.6,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "muse-glimmer-1.5-30b",
@@ -101,7 +101,7 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 3.64,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 1460.8,
+      "elapsed_s": 1788.2,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "flint-40b-a2.5b"
@@ -117,7 +117,7 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 3.64,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 1667.9,
+      "elapsed_s": 1995.3,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "qwen3-32b",
@@ -134,7 +134,7 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 3.64,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 1665.7,
+      "elapsed_s": 1993.1,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
@@ -151,7 +151,7 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 3.64,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 1663.6,
+      "elapsed_s": 1991.0,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "glm-4.7-flash",
@@ -168,8 +168,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 513.1,
-      "est_cost_usd": 0.68,
+      "elapsed_s": 840.5,
+      "est_cost_usd": 1.12,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -184,8 +184,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 513.1,
-      "est_cost_usd": 0.34,
+      "elapsed_s": 840.5,
+      "est_cost_usd": 0.56,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -397,9 +397,11 @@
         "Q4_1"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "download",
-      "completed_stages": [],
-      "train_note": "",
+      "current_stage": "dequant",
+      "completed_stages": [
+        "download"
+      ],
+      "train_note": "streaming_large_moe_imatrix_quant",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Super-VL-120B-A12B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
