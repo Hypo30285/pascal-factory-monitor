@@ -314,7 +314,7 @@
       </div>
       <div class="badges">
         <span class="badge badge-ro">READ-ONLY MONITOR · NO INTERACTIVE CONTROLS</span>
-        <span class="badge badge-ok">AUTO-PUBLISH: LOCKED OFF</span>
+        <span class="badge badge-ok" id="autopub-badge">AUTO-PUBLISH: LOCKED OFF</span>
         <span class="badge badge-dim" id="sync-badge">Syncing…</span>
       </div>
     </header>
@@ -331,7 +331,7 @@
 
     <div class="section-head">
       <h2>Model Adaptation Pipeline</h2>
-      <span class="section-note">Stages: DL → Dequant → C0 → LoRA/GRPO → imatrix → Quant → GCS Verified</span>
+      <span class="section-note" id="pipeline-order-note">Full-Precision BF16/F32 → QAT-LoRA → Full-Precision imatrix (64 chunks) → Single-Pass Quant → GDrive + HF</span>
     </div>
     <div class="table-wrap">
       <table>
@@ -570,9 +570,22 @@
           tr.appendChild(tdStage);
 
           const tdArt = document.createElement("td");
+          const pState = String(m.publish_state || "");
+          if (pState) {
+            let pCls = "badge badge-dim";
+            let pTxt = pState.replace(/_/g, " ");
+            if (pState === "PUBLISHED_PUBLIC") { pCls = "badge badge-ok"; pTxt = "PUBLISHED ON HF"; }
+            else if (pState === "ARMED_PUBLIC_GREEN") { pCls = "badge badge-ok"; pTxt = "ARMED: AUTO-PUBLISH (GREEN)"; }
+            else if (pState === "ARMED_PRIVATE_AMBER" || pState === "STAGED_PRIVATE_AMBER") { pCls = "badge badge-warn"; pTxt = pState === "STAGED_PRIVATE_AMBER" ? "STAGED PRIVATE (AMBER)" : "ARMED: PRIVATE STAGE (AMBER)"; }
+            else if (pState.indexOf("BLOCKED") >= 0 || pState.indexOf("FAIL") >= 0) { pCls = "badge badge-bad"; }
+            tdArt.appendChild(el("span", pCls, pTxt));
+          }
+          if (m.target_hf_repo) {
+            tdArt.appendChild(el("div", "model-sub mono", m.target_hf_repo + (m.gdrive_backed_up ? " · GDrive ✓" : "")));
+          }
           const arts = m.artifacts || [];
           if (arts.length === 0) {
-            tdArt.appendChild(el("span", "model-sub", "Pending final upload"));
+            tdArt.appendChild(el("div", "model-sub", "Pending final upload"));
           } else {
             for (let a = 0; a < arts.length; a++) {
               const art = arts[a];
@@ -594,6 +607,20 @@
         const sync = document.getElementById("sync-badge");
         sync.textContent = "LIVE · " + fmtEst(d.generated_utc);
         sync.className = "badge badge-ok";
+        const ap = document.getElementById("autopub-badge");
+        if (ap) {
+          if (d.auto_publish) {
+            ap.textContent = "AUTO-PUBLISH: ON (Z420 AUDIT + LICENSE GATED → Beer-Gut-Boomer)";
+            ap.className = "badge badge-ok";
+          } else {
+            ap.textContent = "AUTO-PUBLISH: LOCKED OFF";
+            ap.className = "badge badge-warn";
+          }
+        }
+        const po = document.getElementById("pipeline-order-note");
+        if (po && d.pipeline_order) {
+          po.textContent = d.pipeline_order;
+        }
         renderKpis(d);
         renderJobs(d);
         renderModels(d);
