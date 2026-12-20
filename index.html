@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://storage.googleapis.com https://hypo30285.github.io; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <meta name="pf-live-status-url" content="https://storage.googleapis.com/pf-blitz-monitor-public-7d05c3a0/status.json">
+  <title>Pascal Factory by Beer_Gut_Boomer — Cloud Adaptation Monitor</title>
+  <style>
+    :root {
+      --bg: #070b11;
+      --surface: #0f1622;
+      --surface-alt: #141e2e;
+      --border: #2a3952;
+      --border-hi: #42597d;
+      --text: #f3f7fc;
+      --muted: #a6b7cf;
+      --dim: #7b8fa8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --purple: #c084fc;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.4;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 14px 36px;
+    }
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--text);
+    }
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--border-hi);
+      background: #132033;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .badge-ro { border-color: #0284c7; color: #7dd3fc; background: #082438; }
+    .badge-ok { border-color: #16a34a; color: #86efac; background: #082815; }
+    .badge-warn { border-color: #d97706; color: #fde68a; background: #2c1c05; }
+    .badge-bad { border-color: #dc2626; color: #fca5a5; background: #2f0d0d; }
+    .badge-purple { border-color: #9333ea; color: #e9d5ff; background: #221036; }
+    .badge-dim { border-color: var(--border); color: var(--muted); background: #101824; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+    .kpi-label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .kpi-sub {
+      margin-top: 3px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+    .bar-track {
+      margin-top: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #1b2738;
+      overflow: hidden;
+      border: 1px solid #26344a;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+    }
+    .bar-ok { background: var(--ok); }
+    .bar-warn { background: var(--warn); }
+    .bar-bad { background: var(--bad); }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 16px 0 8px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+    .section-note {
+      font-size: 0.74rem;
+      color: var(--dim);
+      font-family: var(--mono);
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    @media (min-width: 680px) {
+      .jobs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .jobs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .job-id {
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .job-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-family: var(--mono);
+      margin: 2px 0;
+    }
+    .job-models {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #1f2b3d;
+      font-size: 0.74rem;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.8rem;
+    }
+    th {
+      text-align: left;
+      padding: 9px 10px;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #1a2535;
+      vertical-align: top;
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--mono); }
+    .model-slug {
+      font-family: var(--mono);
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+    .model-sub {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .stage-steps {
+      display: flex;
+      gap: 3px;
+      margin-top: 5px;
+    }
+    .step-pip {
+      height: 6px;
+      flex: 1;
+      border-radius: 2px;
+      background: #1f2b3d;
+      border: 1px solid #2b3b52;
+    }
+    .step-done { background: var(--ok); border-color: #15803d; }
+    .step-now { background: var(--accent); border-color: #0284c7; }
+    .artifact-line {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: #86efac;
+      margin-top: 2px;
+      word-break: break-all;
+    }
+    .note-line {
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      color: #fde68a;
+      margin-top: 3px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--mono);
+    }
+    .error-banner {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #d97706;
+      background: #2c1c05;
+      color: #fde68a;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="title-block">
+        <h1 id="hdr-title">Pascal Factory by Beer_Gut_Boomer — Cloud Adaptation Monitor</h1>
+        <p class="subtitle" id="hdr-subtitle">Static read-only telemetry feed for mobile &amp; collaborator viewing</p>
+      </div>
+      <div class="badges">
+        <span class="badge badge-ro">READ-ONLY MONITOR · NO INTERACTIVE CONTROLS</span>
+        <span class="badge badge-ok">AUTO-PUBLISH: LOCKED OFF</span>
+        <span class="badge badge-dim" id="sync-badge">Syncing…</span>
+      </div>
+    </header>
+
+    <div class="error-banner" id="err-banner"></div>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="Campaign Summary"></section>
+
+    <div class="section-head">
+      <h2>Cloud Compute Jobs</h2>
+      <span class="section-note" id="jobs-note">Waiting for telemetry…</span>
+    </div>
+    <section class="jobs-grid" id="jobs-grid" aria-label="Vertex AI Jobs"></section>
+
+    <div class="section-head">
+      <h2>Model Adaptation Pipeline</h2>
+      <span class="section-note">Stages: DL → Dequant → C0 → LoRA/GRPO → imatrix → Quant → GCS Verified</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Slot</th>
+            <th>Model</th>
+            <th>Quant Target</th>
+            <th>Z420 Target Engine</th>
+            <th>Stage Progress</th>
+            <th>Verified Artifacts (SHA-256)</th>
+          </tr>
+        </thead>
+        <tbody id="models-tbody"></tbody>
+      </table>
+    </div>
+
+    <footer class="footer">
+      <span id="foot-left">Pascal Factory · Strictly Read-Only Telemetry</span>
+      <span id="foot-right">Auto-refresh every 30s · Zero secrets · Zero control endpoints</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STAGE_ORDER = ["download", "dequant", "c0_oracle", "train", "imatrix", "quantize", "final_upload"];
+      const metaLive = document.querySelector('meta[name="pf-live-status-url"]');
+      const LIVE_URL = metaLive ? (metaLive.getAttribute("content") || "").trim() : "";
+      let lastData = null;
+      let lastSource = "";
+
+      function el(tag, cls, txt) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (txt !== undefined && txt !== null) node.textContent = String(txt);
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function fmtEst(iso) {
+        if (!iso) return "—";
+        try {
+          const d = new Date(iso);
+          return d.toLocaleTimeString("en-US", { timeZone: "America/New_York", hour12: false }) + " EST";
+        } catch (_e) {
+          return "—";
+        }
+      }
+
+      function fmtUtc(iso) {
+        if (!iso) return "—";
+        try {
+          const d = new Date(iso);
+          return d.toISOString().replace("T", " ").slice(11, 19) + " UTC";
+        } catch (_e) {
+          return "—";
+        }
+      }
+
+      function fmtDuration(sec) {
+        if (!sec || sec < 0) return "00:00:00";
+        const s = Math.floor(sec);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        return pad(h) + ":" + pad(m) + ":" + pad(r);
+      }
+
+      function stateBadgeClass(st) {
+        const s = String(st || "").toUpperCase();
+        if (s.includes("SUCCEEDED") || s === "COMPLETED") return "badge badge-ok";
+        if (s.includes("RUNNING")) return "badge badge-ro";
+        if (s.includes("PENDING") || s.includes("QUEUED") || s.includes("UPDATING")) return "badge badge-warn";
+        if (s.includes("FAILED") || s.includes("EXPIRED") || s.includes("CANCEL")) return "badge badge-bad";
+        return "badge badge-dim";
+      }
+
+      function engineBadge(eng) {
+        const e = String(eng || "");
+        if (e.startsWith("POLYSTRATA")) return el("span", "badge badge-purple", "PolyStrata (>44.5 GiB)");
+        if (e.startsWith("CPU_ONLY")) return el("span", "badge badge-warn", "Foreman CPU AVX1 (0 MiB)");
+        return el("span", "badge badge-ok", "pf-engine sm_61 In-VRAM");
+      }
+
+      function updateCountdown() {
+        const cdEl = document.getElementById("kpi-cutoff-val");
+        if (!cdEl || !lastData || !lastData.hard_cutoff_utc) return;
+        const rem = (new Date(lastData.hard_cutoff_utc).getTime() - Date.now()) / 1000;
+        if (rem <= 0) {
+          cdEl.textContent = "CUTOFF REACHED";
+        } else {
+          cdEl.textContent = fmtDuration(rem);
+        }
+      }
+
+      function renderKpis(d) {
+        const grid = document.getElementById("kpi-grid");
+        clearNode(grid);
+        const s = d.summary || {};
+
+        const k1 = el("div", "kpi");
+        k1.appendChild(el("div", "kpi-label", "Jobs Status"));
+        k1.appendChild(el("div", "kpi-val", (s.jobs_running || 0) + "R / " + (s.jobs_pending || 0) + "P / " + (s.jobs_succeeded || 0) + "OK"));
+        k1.appendChild(el("div", "kpi-sub", "Total " + (s.jobs_total || 0) + " · Fail/Canc " + ((s.jobs_failed || 0) + (s.jobs_cancelled || 0))));
+        grid.appendChild(k1);
+
+        const k2 = el("div", "kpi");
+        k2.appendChild(el("div", "kpi-label", "Active Cloud GPUs"));
+        const activeGpus = s.active_gpus || 0;
+        const totalGpus = s.total_gpus || 0;
+        k2.appendChild(el("div", "kpi-val", activeGpus + " / " + totalGpus + " A100"));
+        k2.appendChild(el("div", "kpi-sub", (activeGpus * 40) + " / " + (totalGpus * 40) + " GB HBM2"));
+        const b2 = el("div", "bar-track");
+        const f2 = el("div", "bar-fill bar-ok");
+        f2.style.width = (totalGpus ? Math.min(100, Math.round((activeGpus / totalGpus) * 100)) : 0) + "%";
+        b2.appendChild(f2);
+        k2.appendChild(b2);
+        grid.appendChild(k2);
+
+        const k3 = el("div", "kpi");
+        k3.appendChild(el("div", "kpi-label", "Models Adapted"));
+        const mDone = s.models_completed || 0;
+        const mTot = s.models_total || 0;
+        k3.appendChild(el("div", "kpi-val", mDone + " / " + mTot));
+        k3.appendChild(el("div", "kpi-sub", (s.models_in_progress || 0) + " in pipeline"));
+        const b3 = el("div", "bar-track");
+        const f3 = el("div", "bar-fill");
+        f3.style.width = (mTot ? Math.min(100, Math.round((mDone / mTot) * 100)) : 0) + "%";
+        b3.appendChild(f3);
+        k3.appendChild(b3);
+        grid.appendChild(k3);
+
+        const k4 = el("div", "kpi");
+        k4.appendChild(el("div", "kpi-label", "Estimated Spend"));
+        const spend = Number(s.est_spend_usd || 0);
+        const cap = Number(d.max_budget_usd || 295);
+        k4.appendChild(el("div", "kpi-val", "$" + spend.toFixed(2) + " / $" + cap.toFixed(0)));
+        k4.appendChild(el("div", "kpi-sub", "Live rate $" + Number(s.live_rate_usd_hr || 0).toFixed(2) + "/hr"));
+        const b4 = el("div", "bar-track");
+        const pct = cap > 0 ? Math.min(100, Math.round((spend / cap) * 100)) : 0;
+        const f4 = el("div", "bar-fill " + (pct >= 90 ? "bar-bad" : (pct >= 70 ? "bar-warn" : "bar-ok")));
+        f4.style.width = pct + "%";
+        b4.appendChild(f4);
+        k4.appendChild(b4);
+        grid.appendChild(k4);
+
+        const k5 = el("div", "kpi");
+        k5.appendChild(el("div", "kpi-label", "Hard Cutoff Countdown"));
+        const cdVal = el("div", "kpi-val", "—");
+        cdVal.id = "kpi-cutoff-val";
+        k5.appendChild(cdVal);
+        k5.appendChild(el("div", "kpi-sub", d.hard_cutoff_est || fmtEst(d.hard_cutoff_utc)));
+        grid.appendChild(k5);
+
+        const k6 = el("div", "kpi");
+        k6.appendChild(el("div", "kpi-label", "Pascal Gate Policy"));
+        k6.appendChild(el("div", "kpi-val", "%256/%32 Linear"));
+        k6.appendChild(el("div", "kpi-sub", "F32 norms · 0 tokens in cloud"));
+        grid.appendChild(k6);
+
+        updateCountdown();
+      }
+
+      function renderJobs(d) {
+        const grid = document.getElementById("jobs-grid");
+        clearNode(grid);
+        const jobs = d.jobs || [];
+        document.getElementById("jobs-note").textContent =
+          jobs.length + " Spot Vertex AI jobs · Campaign " + (d.campaign_id || "—");
+
+        for (let i = 0; i < jobs.length; i++) {
+          const j = jobs[i];
+          const card = el("div", "job-card");
+          const top = el("div", "job-top");
+          top.appendChild(el("span", "job-id", j.job_id + (j.short_id ? " (#" + j.short_id + ")" : "")));
+          top.appendChild(el("span", stateBadgeClass(j.state), String(j.state || "UNKNOWN").replace("JOB_STATE_", "")));
+          card.appendChild(top);
+
+          card.appendChild(el("div", "job-meta", j.region + " · " + j.machine_type + " (" + j.accelerator_count + "× A100 " + j.total_vram_gb + " GB)"));
+          card.appendChild(el("div", "job-meta", "Elapsed " + fmtDuration(j.elapsed_s || 0) + " · Rate $" + Number(j.spot_rate_usd_hr || 0).toFixed(2) + "/hr · Est $" + Number(j.est_cost_usd || 0).toFixed(2)));
+          if (j.error_summary) {
+            card.appendChild(el("div", "note-line", "Error: " + j.error_summary));
+          }
+          card.appendChild(el("div", "job-models", "Models: " + (j.model_slugs || []).join(" → ")));
+          grid.appendChild(card);
+        }
+      }
+
+      function renderModels(d) {
+        const tb = document.getElementById("models-tbody");
+        clearNode(tb);
+        const models = d.models || [];
+        for (let i = 0; i < models.length; i++) {
+          const m = models[i];
+          const tr = document.createElement("tr");
+
+          const tdSlot = el("td", "mono", m.slot_label || String(m.rank));
+          tdSlot.appendChild(el("div", "model-sub", m.job_id || ""));
+          tr.appendChild(tdSlot);
+
+          const tdModel = document.createElement("td");
+          tdModel.appendChild(el("div", "model-slug", m.slug));
+          tdModel.appendChild(el("div", "model-sub", (m.params_b || "?") + "B total / " + (m.active_b || "?") + "B active · " + (m.bf16_gb || "?") + "G BF16 · " + (m.license || "")));
+          tr.appendChild(tdModel);
+
+          const tdQuant = el("td", "mono");
+          tdQuant.appendChild(el("div", "", (m.target_quants || []).join(", ")));
+          tdQuant.appendChild(el("div", "model-sub", m.alignment_status || ""));
+          tr.appendChild(tdQuant);
+
+          const tdEng = document.createElement("td");
+          tdEng.appendChild(engineBadge(m.z420_execution_engine));
+          tr.appendChild(tdEng);
+
+          const tdStage = document.createElement("td");
+          const cur = m.current_stage || "queued";
+          const doneList = m.completed_stages || [];
+          const stLabel = cur === "completed" ? "VERIFIED IN GCS" : cur.replace(/_/g, " ").toUpperCase();
+          tdStage.appendChild(el("span", cur === "completed" ? "badge badge-ok" : (cur === "queued" ? "badge badge-dim" : "badge badge-ro"), stLabel));
+          const pips = el("div", "stage-steps");
+          for (let s = 0; s < STAGE_ORDER.length; s++) {
+            const key = STAGE_ORDER[s];
+            const pip = el("div", "step-pip" + (doneList.indexOf(key) >= 0 ? " step-done" : (cur === key ? " step-now" : "")));
+            pip.title = key;
+            pips.appendChild(pip);
+          }
+          tdStage.appendChild(pips);
+          if (m.train_note) {
+            tdStage.appendChild(el("div", "note-line", m.train_note));
+          }
+          tr.appendChild(tdStage);
+
+          const tdArt = document.createElement("td");
+          const arts = m.artifacts || [];
+          if (arts.length === 0) {
+            tdArt.appendChild(el("span", "model-sub", "Pending final upload"));
+          } else {
+            for (let a = 0; a < arts.length; a++) {
+              const art = arts[a];
+              const line = art.name + (art.sha256_12 ? " [" + art.sha256_12 + "]" : "");
+              tdArt.appendChild(el("div", "artifact-line", line));
+            }
+          }
+          tr.appendChild(tdArt);
+          tb.appendChild(tr);
+        }
+      }
+
+      function render(d, sourceLabel) {
+        lastData = d;
+        lastSource = sourceLabel;
+        document.getElementById("hdr-title").textContent = d.title || "Pascal Factory by Beer_Gut_Boomer — Cloud Adaptation Monitor";
+        document.getElementById("hdr-subtitle").textContent =
+          "Last synced: " + fmtUtc(d.generated_utc) + " / " + fmtEst(d.generated_utc) + " (" + sourceLabel + ")";
+        const sync = document.getElementById("sync-badge");
+        sync.textContent = "LIVE · " + fmtEst(d.generated_utc);
+        sync.className = "badge badge-ok";
+        renderKpis(d);
+        renderJobs(d);
+        renderModels(d);
+        document.getElementById("err-banner").style.display = "none";
+      }
+
+      function showErr(msg) {
+        const b = document.getElementById("err-banner");
+        b.textContent = msg;
+        b.style.display = "block";
+        const sync = document.getElementById("sync-badge");
+        sync.textContent = "STALE";
+        sync.className = "badge badge-warn";
+      }
+
+      async function fetchJson(url) {
+        const resp = await fetch(url, { cache: "no-store", mode: "cors", credentials: "omit" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return await resp.json();
+      }
+
+      async function poll() {
+        const bust = "?t=" + Math.floor(Date.now() / 1000);
+        if (LIVE_URL && LIVE_URL.indexOf("__") !== 0) {
+          try {
+            const d = await fetchJson(LIVE_URL + bust);
+            render(d, "live feed");
+            return;
+          } catch (_e) {
+            // Fall through to bundled snapshot
+          }
+        }
+        try {
+          const d = await fetchJson("./status.json" + bust);
+          render(d, "snapshot");
+        } catch (err) {
+          showErr("Monitor feed temporarily unavailable (" + err.message + "). Will retry in 30s.");
+        }
+      }
+
+      poll();
+      setInterval(poll, 30000);
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>

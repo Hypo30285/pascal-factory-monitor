@@ -1,0 +1,493 @@
+{
+  "schema": "pascal_factory.cloud_monitor.v1",
+  "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
+  "campaign_id": "blitz-2026-12-20",
+  "generated_utc": "2026-12-20T23:09:19Z",
+  "hard_cutoff_utc": "2026-12-21T04:35:00Z",
+  "hard_cutoff_est": "2026-12-20 23:35 EST",
+  "max_budget_usd": 295.0,
+  "read_only": true,
+  "auto_publish": false,
+  "summary": {
+    "jobs_total": 10,
+    "jobs_running": 0,
+    "jobs_pending": 10,
+    "jobs_succeeded": 0,
+    "jobs_failed": 0,
+    "jobs_cancelled": 0,
+    "active_gpus": 0,
+    "total_gpus": 19,
+    "models_total": 15,
+    "models_completed": 0,
+    "models_in_progress": 0,
+    "live_rate_usd_hr": 0.0,
+    "est_spend_usd": 0.0
+  },
+  "jobs": [
+    {
+      "job_id": "job-01",
+      "short_id": "662464",
+      "region": "us-central1",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 4.41,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 81.6,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "nemotron-3.5-lightning-30b-a3b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-02",
+      "short_id": "200832",
+      "region": "us-central1",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 4.41,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 287.7,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "qwen3.6-35b-a3b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-03",
+      "short_id": "475072",
+      "region": "us-central1",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 4.41,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 286.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "gemma-4-26b-a4b-it",
+        "qwen3.5-27b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-04",
+      "short_id": "818688",
+      "region": "us-central1",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 4.41,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 284.3,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "muse-glimmer-1.5-30b",
+        "foreman-0.8b-pf"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-05",
+      "short_id": "425344",
+      "region": "europe-west4",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 3.64,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 72.9,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "flint-40b-a2.5b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-06",
+      "short_id": "127744",
+      "region": "europe-west4",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 3.64,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 280.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "qwen3-32b",
+        "deepseek-r1-distill-qwen-32b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-07",
+      "short_id": "641216",
+      "region": "europe-west4",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 3.64,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 277.8,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "qwen3-coder-30b-a3b",
+        "gpt-oss-20b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-08",
+      "short_id": "515648",
+      "region": "europe-west4",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 3.64,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 275.7,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "glm-4.7-flash",
+        "lfm2.5-24b-a2b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-09",
+      "short_id": "031360",
+      "region": "asia-southeast1",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 4.8,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 34.7,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-10",
+      "short_id": "843392",
+      "region": "asia-southeast1",
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.4,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 32.1,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "qwen3.8-flash-next"
+      ],
+      "error_summary": ""
+    }
+  ],
+  "models": [
+    {
+      "rank": 1,
+      "slot_label": "1",
+      "job_id": "job-01",
+      "slug": "nemotron-3.5-lightning-30b-a3b",
+      "params_b": 31.58,
+      "active_b": 3.0,
+      "bf16_gb": 63.2,
+      "license": "openmdw-1.1",
+      "alignment_status": "MOD256_FAIL_MOD32_OK",
+      "target_quants": [
+        "Q4_1",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 2,
+      "slot_label": "2",
+      "job_id": "job-02",
+      "slug": "qwen3.6-35b-a3b",
+      "params_b": 35.95,
+      "active_b": 3.0,
+      "bf16_gb": 71.9,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 3,
+      "slot_label": "3A",
+      "job_id": "job-03",
+      "slug": "gemma-4-26b-a4b-it",
+      "params_b": 25.81,
+      "active_b": 4.0,
+      "bf16_gb": 51.6,
+      "license": "apache-2.0",
+      "alignment_status": "MIXED_H256_FF32",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 4,
+      "slot_label": "4A",
+      "job_id": "job-04",
+      "slug": "muse-glimmer-1.5-30b",
+      "params_b": 27.85,
+      "active_b": 27.85,
+      "bf16_gb": 52.0,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 5,
+      "slot_label": "5",
+      "job_id": "job-05",
+      "slug": "flint-40b-a2.5b",
+      "params_b": 39.79,
+      "active_b": 2.5,
+      "bf16_gb": 79.6,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 6,
+      "slot_label": "6A",
+      "job_id": "job-06",
+      "slug": "qwen3-32b",
+      "params_b": 32.76,
+      "active_b": 32.76,
+      "bf16_gb": 65.5,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 7,
+      "slot_label": "7A",
+      "job_id": "job-07",
+      "slug": "qwen3-coder-30b-a3b",
+      "params_b": 30.5,
+      "active_b": 3.3,
+      "bf16_gb": 61.0,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 8,
+      "slot_label": "8A",
+      "job_id": "job-08",
+      "slug": "glm-4.7-flash",
+      "params_b": 31.22,
+      "active_b": 3.0,
+      "bf16_gb": 62.4,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 9,
+      "slot_label": "9A",
+      "job_id": "job-09",
+      "slug": "nemotron-3.5-super-vl-120b-a12b",
+      "params_b": 124.45,
+      "active_b": 12.0,
+      "bf16_gb": 241.52,
+      "license": "openmdw-1.1",
+      "alignment_status": "MIXED_H256_FF32",
+      "target_quants": [
+        "Q4_K",
+        "Q4_1"
+      ],
+      "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 10,
+      "slot_label": "9B",
+      "job_id": "job-10",
+      "slug": "qwen3.8-flash-next",
+      "params_b": 176.94,
+      "active_b": 3.5,
+      "bf16_gb": 354.0,
+      "license": "apache-2.0",
+      "alignment_status": "MIXED_H256_MFF32",
+      "target_quants": [
+        "Q4_K",
+        "Q4_1"
+      ],
+      "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 11,
+      "slot_label": "7B",
+      "job_id": "job-07",
+      "slug": "gpt-oss-20b",
+      "params_b": 20.91,
+      "active_b": 3.6,
+      "bf16_gb": 41.8,
+      "license": "apache-2.0",
+      "alignment_status": "MOD256_FAIL_MOD32_OK",
+      "target_quants": [
+        "Q4_1",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 12,
+      "slot_label": "8B",
+      "job_id": "job-08",
+      "slug": "lfm2.5-24b-a2b",
+      "params_b": 23.97,
+      "active_b": 2.0,
+      "bf16_gb": 48.0,
+      "license": "lfm-open-1.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 13,
+      "slot_label": "3B",
+      "job_id": "job-03",
+      "slug": "qwen3.5-27b",
+      "params_b": 27.0,
+      "active_b": 27.0,
+      "bf16_gb": 54.0,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 14,
+      "slot_label": "6B",
+      "job_id": "job-06",
+      "slug": "deepseek-r1-distill-qwen-32b",
+      "params_b": 32.76,
+      "active_b": 32.76,
+      "bf16_gb": 65.5,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    },
+    {
+      "rank": 15,
+      "slot_label": "4B",
+      "job_id": "job-04",
+      "slug": "foreman-0.8b-pf",
+      "params_b": 0.8,
+      "active_b": 0.8,
+      "bf16_gb": 1.6,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q8_0",
+        "Q4_K"
+      ],
+      "z420_execution_engine": "CPU_ONLY_AVX1_BASE_0_MIB_VRAM",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": []
+    }
+  ]
+}
