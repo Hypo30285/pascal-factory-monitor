@@ -2,16 +2,16 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T02:56:43Z",
-  "hard_cutoff_utc": "2026-12-21T04:35:00Z",
-  "hard_cutoff_est": "2026-12-20 23:35 EST",
+  "generated_utc": "2026-12-21T03:03:12Z",
+  "hard_cutoff_utc": "2026-12-21T04:54:00Z",
+  "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
   "read_only": true,
   "auto_publish": true,
   "auto_publish_mode": "ON \u00b7 Z420 AUDIT + LICENSE GATED -> Beer-Gut-Boomer",
   "pipeline_order": "Highest-Precision BF16/F32 -> QAT-LoRA (merged to BF16) -> BF16/F32-Only imatrix (64 chunks) -> Single-Pass Pascal Best-Practice Quant -> Z420 Audit -> GDrive + HF Publish",
   "watchdog_alerts": [
-    "PENDING_STALL: job-19 (europe-west4 a2-highgpu-1g) pending 37m",
+    "PENDING_STALL: job-19 (europe-west4 a2-highgpu-1g) pending 44m",
     "QAT_FALLBACK: 1 nemotron-3.5-lightning-30b-a3b (direct_imatrix_quant_fallback:RuntimeError)",
     "QAT_FALLBACK: 2 qwen3.6-35b-a3b (direct_imatrix_quant_fallback:ValueError)",
     "QAT_FALLBACK: 3A gemma-4-26b-a4b-it (direct_imatrix_quant_fallback:ValueError)",
@@ -29,23 +29,23 @@
     "QAT_FALLBACK: 20A cellgemma-e4b (direct_imatrix_quant_fallback:OutOfMemoryError)"
   ],
   "summary": {
-    "jobs_total": 19,
-    "jobs_running": 10,
-    "jobs_pending": 1,
+    "jobs_total": 20,
+    "jobs_running": 9,
+    "jobs_pending": 4,
     "jobs_stalled_pending": 1,
     "jobs_succeeded": 5,
-    "jobs_failed": 2,
+    "jobs_failed": 1,
     "jobs_cancelled": 1,
-    "active_gpus": 11,
-    "total_gpus": 20,
-    "active_vram_gb": 296.0,
-    "total_vram_gb": 536.0,
-    "models_total": 36,
-    "models_completed": 8,
-    "models_in_progress": 12,
+    "active_gpus": 10,
+    "total_gpus": 21,
+    "active_vram_gb": 280.0,
+    "total_vram_gb": 552.0,
+    "models_total": 37,
+    "models_completed": 9,
+    "models_in_progress": 11,
     "models_qat_fallback": 15,
-    "live_rate_usd_hr": 16.25,
-    "est_spend_usd": 42.94
+    "live_rate_usd_hr": 15.85,
+    "est_spend_usd": 44.35
   },
   "jobs": [
     {
@@ -59,8 +59,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4624.1,
-      "est_cost_usd": 2.84,
+      "elapsed_s": 5013.8,
+      "est_cost_usd": 3.08,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
@@ -78,8 +78,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 9902.1,
-      "est_cost_usd": 6.08,
+      "elapsed_s": 10291.8,
+      "est_cost_usd": 6.32,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -107,17 +107,17 @@
     },
     {
       "job_id": "job-04",
-      "short_id": "756992",
-      "region": "asia-south1",
-      "machine_type": "n1-highmem-8",
-      "accelerator_type": "NVIDIA_TESLA_T4",
-      "gpu_short": "T4",
+      "short_id": "556416",
+      "region": "us-central1",
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
       "accelerator_count": 1,
-      "total_vram_gb": 16.0,
-      "spot_rate_usd_hr": 0.4,
-      "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3560.1,
-      "est_cost_usd": 0.4,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 158.3,
+      "est_cost_usd": 0.0,
       "model_slugs": [
         "foreman-0.8b-pf"
       ],
@@ -152,8 +152,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 5959.1,
-      "est_cost_usd": 1.74,
+      "elapsed_s": 6348.8,
+      "est_cost_usd": 1.85,
       "model_slugs": [
         "qwen3-32b",
         "deepseek-r1-distill-qwen-32b"
@@ -190,8 +190,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4786.1,
-      "est_cost_usd": 6.38,
+      "elapsed_s": 5175.8,
+      "est_cost_usd": 6.9,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -208,8 +208,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4777.1,
-      "est_cost_usd": 1.27,
+      "elapsed_s": 5166.8,
+      "est_cost_usd": 1.38,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -263,8 +263,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1377.1,
-      "est_cost_usd": 0.92,
+      "elapsed_s": 1766.8,
+      "est_cost_usd": 1.18,
       "model_slugs": [
         "ornith-1.5-35b-a3b",
         "ornith-1.5-9b"
@@ -273,23 +273,23 @@
     },
     {
       "job_id": "job-14",
-      "short_id": "611904",
-      "region": "us-central1",
-      "machine_type": "a2-highgpu-1g",
-      "accelerator_type": "NVIDIA_TESLA_A100",
-      "gpu_short": "A100",
+      "short_id": "108672",
+      "region": "asia-south1",
+      "machine_type": "n1-highmem-16",
+      "accelerator_type": "NVIDIA_TESLA_T4",
+      "gpu_short": "T4",
       "accelerator_count": 1,
-      "total_vram_gb": 40.0,
-      "spot_rate_usd_hr": 2.21,
-      "state": "JOB_STATE_FAILED",
-      "elapsed_s": 1719.0,
-      "est_cost_usd": 1.06,
+      "total_vram_gb": 16.0,
+      "spot_rate_usd_hr": 0.65,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 155.2,
+      "est_cost_usd": 0.0,
       "model_slugs": [
         "nemotron-3.5-bolt-e4b",
         "nemotron-3.5-bolt-e2b",
         "nemotron-3.5-decision-8b"
       ],
-      "error_summary": "The replica workerpool0-0 exited with a non-zero status of 1. Termination reason: Error. To find out more about why your job exited please c"
+      "error_summary": ""
     },
     {
       "job_id": "job-15",
@@ -320,8 +320,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2345.1,
-      "est_cost_usd": 0.68,
+      "elapsed_s": 2734.8,
+      "est_cost_usd": 0.8,
       "model_slugs": [
         "qwen3-14b",
         "qwen3-8b",
@@ -361,8 +361,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.65,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1841.1,
-      "est_cost_usd": 0.33,
+      "elapsed_s": 2230.8,
+      "est_cost_usd": 0.4,
       "model_slugs": [
         "deepseek-r1-distill-qwen-14b",
         "deepseek-r1-distill-qwen-7b"
@@ -380,7 +380,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 2276.3,
+      "elapsed_s": 2666.0,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "inkling-2-mini"
@@ -398,12 +398,30 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.52,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2063.1,
-      "est_cost_usd": 0.3,
+      "elapsed_s": 2452.8,
+      "est_cost_usd": 0.35,
       "model_slugs": [
         "cellgemma-e4b",
         "gemma-4-e4b-base",
         "gemma-4-e2b-base"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-21",
+      "short_id": "088960",
+      "region": "asia-northeast3",
+      "machine_type": "n1-highmem-32",
+      "accelerator_type": "NVIDIA_TESLA_T4",
+      "gpu_short": "T4",
+      "accelerator_count": 1,
+      "total_vram_gb": 16.0,
+      "spot_rate_usd_hr": 1.05,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 152.2,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "mistral-5-nano-95b-a7b-uncensored"
       ],
       "error_summary": ""
     }
@@ -599,16 +617,27 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "quantize",
+      "current_stage": "completed",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
+        "final_upload",
         "imatrix",
+        "quantize",
         "train"
       ],
       "train_note": "direct_imatrix_quant_fallback:RuntimeError",
-      "artifacts": [],
+      "artifacts": [
+        {
+          "name": "qwen3-32b-PF-Q4_K.gguf",
+          "sha256_12": "edf5ccab16d9"
+        },
+        {
+          "name": "qwen3-32b-PF-Q6_K.gguf",
+          "sha256_12": "60af6bf22bc8"
+        }
+      ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-32B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
       "gdrive_backed_up": false
@@ -840,7 +869,7 @@
         "Q4_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "queued",
+      "current_stage": "download",
       "completed_stages": [],
       "train_note": "",
       "artifacts": [],
@@ -863,10 +892,8 @@
         "Q4_K"
       ],
       "z420_execution_engine": "CPU_ONLY_AVX1_BASE_0_MIB_VRAM",
-      "current_stage": "train",
-      "completed_stages": [
-        "download"
-      ],
+      "current_stage": "queued",
+      "completed_stages": [],
       "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Foreman-0.8B-PF-Pascal-sm61-GGUF",
@@ -1436,6 +1463,28 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Gemma-4-E2B-Base-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 37,
+      "slot_label": "21",
+      "job_id": "job-21",
+      "slug": "mistral-5-nano-95b-a7b-uncensored",
+      "params_b": 95.2,
+      "active_b": 6.7,
+      "bf16_gb": 190.4,
+      "license": "mistral-5-ecosystem-open-weight-license",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K"
+      ],
+      "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Mistral-5-Nano-95B-A7B-Uncensored-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PRIVATE_AMBER",
       "gdrive_backed_up": false
     }
   ]
