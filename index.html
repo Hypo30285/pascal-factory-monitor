@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://storage.googleapis.com https://hypo30285.github.io; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://storage.googleapis.com https://*.github.io; img-src 'self' data:; base-uri 'none'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
   <meta name="pf-live-status-url" content="https://storage.googleapis.com/pf-blitz-monitor-public-7d05c3a0/status.json">
   <title>Pascal Factory by Beer_Gut_Boomer — Cloud Adaptation Monitor</title>
@@ -610,10 +610,10 @@
         const ap = document.getElementById("autopub-badge");
         if (ap) {
           if (d.auto_publish) {
-            ap.textContent = "AUTO-PUBLISH: ON (Z420 AUDIT + LICENSE GATED → Beer-Gut-Boomer)";
+            ap.textContent = "AUTO-PUBLISH: " + (d.auto_publish_mode || "ON (Z420 AUDIT + LICENSE GATED -> Beer-Gut-Boomer)");
             ap.className = "badge badge-ok";
           } else {
-            ap.textContent = "AUTO-PUBLISH: LOCKED OFF";
+            ap.textContent = "AUTO-PUBLISH: " + (d.auto_publish_mode || "LOCKED OFF");
             ap.className = "badge badge-warn";
           }
         }
