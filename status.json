@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T15:31:58Z",
+  "generated_utc": "2026-12-21T15:54:53Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -31,34 +31,36 @@
     "QAT_FALLBACK: 13B ornith-1.5-9b (direct_imatrix_quant_fallback:ModuleNotFoundError)",
     "QAT_FALLBACK: 14C nemotron-3.5-decision-8b (direct_imatrix_quant_fallback:ModuleNotFoundError)",
     "QAT_FALLBACK: 20A cellgemma-e4b (direct_imatrix_quant_fallback:OutOfMemoryError)",
-    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-2698 heartbeat stale 569m",
-    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 642m",
-    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-905 heartbeat stale 435m",
-    "[COLAB] SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 644m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-1208 heartbeat stale 84m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-1982 heartbeat stale 71m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-2717 heartbeat stale 58m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-285 heartbeat stale 273m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-3515 heartbeat stale 44m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-3756 heartbeat stale 307m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-4374 heartbeat stale 29m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 436m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-468 heartbeat stale 96m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-5027 heartbeat stale 196m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-5329 heartbeat stale 180m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-6138 heartbeat stale 161m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-694 heartbeat stale 199m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-7337 heartbeat stale 147m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-8098 heartbeat stale 134m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 642m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-8956 heartbeat stale 121m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-8980 heartbeat stale 295m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-9341 heartbeat stale 278m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-9724 heartbeat stale 108m",
-    "[COLAB] SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 654m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 654m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 650m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 644m"
+    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-2698 heartbeat stale 592m",
+    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 665m",
+    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-905 heartbeat stale 458m",
+    "[COLAB] SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 666m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-1208 heartbeat stale 106m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-1982 heartbeat stale 94m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-2717 heartbeat stale 81m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-285 heartbeat stale 295m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-3515 heartbeat stale 66m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-3756 heartbeat stale 329m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-4374 heartbeat stale 51m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 458m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-468 heartbeat stale 119m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-5027 heartbeat stale 219m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-5246 heartbeat stale 36m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-5329 heartbeat stale 203m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-6138 heartbeat stale 184m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-6161 heartbeat stale 32m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-694 heartbeat stale 222m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-7337 heartbeat stale 170m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-8098 heartbeat stale 157m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 664m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-8956 heartbeat stale 143m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-8980 heartbeat stale 318m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-9341 heartbeat stale 301m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-9724 heartbeat stale 131m",
+    "[COLAB] SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 676m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 676m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 673m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 667m"
   ],
   "summary": {
     "jobs_total": 23,
@@ -1371,10 +1373,10 @@
       "publish_state": "ARMED_PUBLIC_GREEN",
       "gdrive_backed_up": false,
       "moved_to_colab": true,
-      "colab_lane": "colab-lane-gpu",
+      "colab_lane": "T4",
       "colab_active": true,
       "colab_stage": "running_worker",
-      "colab_session_id": "colab-lane-gpu-6161"
+      "colab_session_id": "colab-lane-gpu-7924"
     },
     {
       "rank": 23,
@@ -2046,65 +2048,67 @@
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-21T15:30:52Z",
+    "updated_utc": "2026-12-21T15:53:28Z",
     "cu_source": "cli_live",
     "summary": {
-      "cu_balance": 4397.25,
+      "cu_balance": 4396.98,
       "cu_rate_hr": 1.32,
       "cu_reserve_floor": 500.0,
       "active_assignments": 1,
       "active_sessions": 33,
       "max_sessions": 3,
       "queue_total": 20,
-      "queue_ready": 7,
+      "queue_ready": 3,
       "queue_waiting": 0,
       "queue_completed": 12,
-      "queue_updated_utc": "2026-12-21T12:37:40Z",
+      "queue_updated_utc": "2026-12-21T15:53:19Z",
       "toolchain_count": 7,
       "toolchain_cache_hits": 7,
-      "est_total_cu": 4.04,
+      "est_total_cu": 3.32,
       "est_z420_saved_cu": 0.0,
       "est_stage_split_saved_cu": 0.0,
-      "avg_throughput_gib_per_cu": 13.32,
+      "avg_throughput_gib_per_cu": 13.89,
       "job_type": "auto",
       "gcs_imatrix_ready_count": 0,
-      "est_makespan_minutes": 88.9,
-      "projected_cu_after": 4393.21,
+      "est_makespan_minutes": 73.1,
+      "projected_cu_after": 4393.66,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
-      "z420_vram_used_mib": 786,
+      "z420_vram_used_mib": 743,
       "z420_vram_total_mib": 49152,
       "z420_idle": true
     },
     "alerts": [
-      "SESSION_STALL: session colab-lane-cpu-q1-2698 heartbeat stale 569m",
-      "SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 642m",
-      "SESSION_STALL: session colab-lane-cpu-q1-905 heartbeat stale 435m",
-      "SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 644m",
-      "SESSION_STALL: session colab-lane-gpu-1208 heartbeat stale 84m",
-      "SESSION_STALL: session colab-lane-gpu-1982 heartbeat stale 71m",
-      "SESSION_STALL: session colab-lane-gpu-2717 heartbeat stale 58m",
-      "SESSION_STALL: session colab-lane-gpu-285 heartbeat stale 273m",
-      "SESSION_STALL: session colab-lane-gpu-3515 heartbeat stale 44m",
-      "SESSION_STALL: session colab-lane-gpu-3756 heartbeat stale 307m",
-      "SESSION_STALL: session colab-lane-gpu-4374 heartbeat stale 29m",
-      "SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 436m",
-      "SESSION_STALL: session colab-lane-gpu-468 heartbeat stale 96m",
-      "SESSION_STALL: session colab-lane-gpu-5027 heartbeat stale 196m",
-      "SESSION_STALL: session colab-lane-gpu-5329 heartbeat stale 180m",
-      "SESSION_STALL: session colab-lane-gpu-6138 heartbeat stale 161m",
-      "SESSION_STALL: session colab-lane-gpu-694 heartbeat stale 199m",
-      "SESSION_STALL: session colab-lane-gpu-7337 heartbeat stale 147m",
-      "SESSION_STALL: session colab-lane-gpu-8098 heartbeat stale 134m",
-      "SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 642m",
-      "SESSION_STALL: session colab-lane-gpu-8956 heartbeat stale 121m",
-      "SESSION_STALL: session colab-lane-gpu-8980 heartbeat stale 295m",
-      "SESSION_STALL: session colab-lane-gpu-9341 heartbeat stale 278m",
-      "SESSION_STALL: session colab-lane-gpu-9724 heartbeat stale 108m",
-      "SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 654m",
-      "SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 654m",
-      "SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 650m",
-      "SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 644m"
+      "SESSION_STALL: session colab-lane-cpu-q1-2698 heartbeat stale 592m",
+      "SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 665m",
+      "SESSION_STALL: session colab-lane-cpu-q1-905 heartbeat stale 458m",
+      "SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 666m",
+      "SESSION_STALL: session colab-lane-gpu-1208 heartbeat stale 106m",
+      "SESSION_STALL: session colab-lane-gpu-1982 heartbeat stale 94m",
+      "SESSION_STALL: session colab-lane-gpu-2717 heartbeat stale 81m",
+      "SESSION_STALL: session colab-lane-gpu-285 heartbeat stale 295m",
+      "SESSION_STALL: session colab-lane-gpu-3515 heartbeat stale 66m",
+      "SESSION_STALL: session colab-lane-gpu-3756 heartbeat stale 329m",
+      "SESSION_STALL: session colab-lane-gpu-4374 heartbeat stale 51m",
+      "SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 458m",
+      "SESSION_STALL: session colab-lane-gpu-468 heartbeat stale 119m",
+      "SESSION_STALL: session colab-lane-gpu-5027 heartbeat stale 219m",
+      "SESSION_STALL: session colab-lane-gpu-5246 heartbeat stale 36m",
+      "SESSION_STALL: session colab-lane-gpu-5329 heartbeat stale 203m",
+      "SESSION_STALL: session colab-lane-gpu-6138 heartbeat stale 184m",
+      "SESSION_STALL: session colab-lane-gpu-6161 heartbeat stale 32m",
+      "SESSION_STALL: session colab-lane-gpu-694 heartbeat stale 222m",
+      "SESSION_STALL: session colab-lane-gpu-7337 heartbeat stale 170m",
+      "SESSION_STALL: session colab-lane-gpu-8098 heartbeat stale 157m",
+      "SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 664m",
+      "SESSION_STALL: session colab-lane-gpu-8956 heartbeat stale 143m",
+      "SESSION_STALL: session colab-lane-gpu-8980 heartbeat stale 318m",
+      "SESSION_STALL: session colab-lane-gpu-9341 heartbeat stale 301m",
+      "SESSION_STALL: session colab-lane-gpu-9724 heartbeat stale 131m",
+      "SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 676m",
+      "SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 676m",
+      "SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 673m",
+      "SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 667m"
     ],
     "sessions": [
       {
@@ -2993,17 +2997,15 @@
           "AVX-512"
         ],
         "ram_gb": 12.7,
-        "disk_free_gib": 229.6,
+        "disk_free_gib": 234.8,
         "toolchain_tag": "pf_dc_sm75_avx512_v7",
         "toolchain_cache_hit": true,
-        "active_slug": "qwen3.5-2b",
-        "stage": "running_worker",
+        "active_slug": "",
+        "stage": "ended",
         "completed_slugs": [],
-        "pending_slugs": [
-          "qwen3.5-0.8b"
-        ],
-        "state": "RUNNING",
-        "updated_utc": "2026-12-21T15:31:11Z",
+        "pending_slugs": [],
+        "state": "ENDED",
+        "updated_utc": "2026-12-21T15:33:39Z",
         "source": "gcs"
       },
       {
@@ -3044,6 +3046,32 @@
         "source": "gcs"
       },
       {
+        "session_id": "colab-lane-gpu-7234",
+        "tier": "T4",
+        "gpu_name": "Tesla T4",
+        "gpu_arch": "sm_75",
+        "vram_gb": 15.0,
+        "cpu_tag": "avx512",
+        "isa_detected": [
+          "AVX2",
+          "FMA",
+          "F16C",
+          "BMI2",
+          "AVX-512"
+        ],
+        "ram_gb": 12.7,
+        "disk_free_gib": 234.8,
+        "toolchain_tag": "pf_dc_sm75_avx512_v7",
+        "toolchain_cache_hit": true,
+        "active_slug": "",
+        "stage": "ended",
+        "completed_slugs": [],
+        "pending_slugs": [],
+        "state": "ENDED",
+        "updated_utc": "2026-12-21T15:45:20Z",
+        "source": "gcs"
+      },
+      {
         "session_id": "colab-lane-gpu-7337",
         "tier": "T4",
         "gpu_name": "Tesla T4",
@@ -3073,6 +3101,35 @@
         ],
         "state": "RUNNING",
         "updated_utc": "2026-12-21T13:03:07Z",
+        "source": "gcs"
+      },
+      {
+        "session_id": "colab-lane-gpu-7924",
+        "tier": "T4",
+        "gpu_name": "Tesla T4",
+        "gpu_arch": "sm_75",
+        "vram_gb": 15.0,
+        "cpu_tag": "avx512",
+        "isa_detected": [
+          "AVX2",
+          "FMA",
+          "F16C",
+          "BMI2",
+          "AVX-512"
+        ],
+        "ram_gb": 12.7,
+        "disk_free_gib": 222.5,
+        "toolchain_tag": "pf_dc_sm75_avx512_v7",
+        "toolchain_cache_hit": true,
+        "active_slug": "phi-4-mini-reasoning-4b",
+        "stage": "running_worker",
+        "completed_slugs": [],
+        "pending_slugs": [
+          "qwen3.5-2b",
+          "qwen3.5-0.8b"
+        ],
+        "state": "RUNNING",
+        "updated_utc": "2026-12-21T15:54:27Z",
         "source": "gcs"
       },
       {
@@ -3408,7 +3465,7 @@
         "source": "gcs"
       },
       {
-        "session_id": "[colab-lane-gpu-6398] gpu-t4-s-ass1b0-3jnnbv6v5egil",
+        "session_id": "[colab-lane-gpu-7924] gpu-t4-s-usw1b0-1h7j2a3exxcm9",
         "tier": "Hardware: T4",
         "age": "Shape: Standard",
         "state": "VARIANT: GPU",
@@ -3464,10 +3521,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.72
+        "mode": "adapt_model"
       },
       {
         "slug": "qwen3.5-0.8b",
@@ -3505,7 +3559,7 @@
       },
       {
         "slug": "gemma-4-e2b-it",
-        "status": "READY_FOR_COLAB",
+        "status": "ASSIGNED_VERTEX_W5",
         "vertex_terminated": true,
         "vertex_state": "NEVER_SUBMITTED_ON_VERTEX",
         "bf16_gb": 10.2,
@@ -3557,7 +3611,7 @@
       },
       {
         "slug": "gemma-4-31b-it",
-        "status": "ASSIGNED_Z420_LOCAL",
+        "status": "ASSIGNED_VERTEX_W5",
         "vertex_terminated": true,
         "vertex_state": "NEVER_SUBMITTED_ON_VERTEX",
         "bf16_gb": 62.0,
@@ -3573,7 +3627,7 @@
       },
       {
         "slug": "cellgemma-e4b",
-        "status": "READY_FOR_COLAB",
+        "status": "ASSIGNED_VERTEX_W5",
         "vertex_terminated": true,
         "vertex_state": "JOB_STATE_FAILED",
         "bf16_gb": 15.5,
@@ -3615,7 +3669,7 @@
       },
       {
         "slug": "gemma-4-e2b-base",
-        "status": "READY_FOR_COLAB",
+        "status": "ASSIGNED_VERTEX_W5",
         "vertex_terminated": true,
         "vertex_state": "JOB_STATE_FAILED",
         "bf16_gb": 10.2,
@@ -3713,7 +3767,7 @@
       },
       {
         "slug": "nemotron-3.5-bolt-e2b",
-        "status": "READY_FOR_COLAB",
+        "status": "ASSIGNED_VERTEX_W5",
         "vertex_terminated": true,
         "vertex_state": "JOB_STATE_FAILED",
         "bf16_gb": 10.2,
@@ -3804,11 +3858,10 @@
             "cellgemma-e4b",
             "gemma-4-e2b-base",
             "gemma-4-e2b-it",
-            "nemotron-3.5-bolt-e2b",
-            "phi-4-mini-reasoning-4b"
+            "nemotron-3.5-bolt-e2b"
           ],
-          "est_wall_minutes": 88.9,
-          "est_cu": 4.04,
+          "est_wall_minutes": 73.1,
+          "est_cu": 3.32,
           "status": "RUNNING",
           "active_slugs": [
             "cellgemma-e4b",
@@ -3819,8 +3872,8 @@
             "qwen3.5-2b",
             "qwen3.5-0.8b"
           ],
-          "session_id": "colab-lane-gpu-6398",
-          "started_utc": "2026-12-21T15:19:58Z"
+          "session_id": "colab-lane-gpu-7924",
+          "started_utc": "2026-12-21T15:45:24Z"
         },
         {
           "lane_id": "colab-lane-cpu-q1",
@@ -3954,31 +4007,6 @@
           "est_wall_minutes": 17.2,
           "est_cu": 0.78,
           "status": "QUEUED"
-        },
-        {
-          "slug": "phi-4-mini-reasoning-4b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 7.7,
-          "params_b": 3.84,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "stage_split": false,
-          "est_stage_split_saved_cu": 0.0,
-          "throughput_gib_per_cu": 10.69,
-          "est_wall_minutes": 15.8,
-          "est_cu": 0.72,
-          "status": "QUEUED"
         }
       ],
       "z420_lane": {
@@ -3998,9 +4026,9 @@
           {
             "index": 1,
             "name": "Quadro P6000",
-            "used_gib": 0.7,
+            "used_gib": 0.83,
             "total_gib": 24.0,
-            "util_pct": 0.0,
+            "util_pct": 2.0,
             "idle": true
           }
         ],
@@ -4010,42 +4038,42 @@
         "est_saved_cu": 0.0,
         "status": "IDLE_ELIGIBLE"
       },
-      "est_total_cu": 4.04,
+      "est_total_cu": 3.32,
       "est_z420_saved_cu": 0.0,
       "est_stage_split_saved_cu": 0.0,
-      "avg_throughput_gib_per_cu": 13.32,
+      "avg_throughput_gib_per_cu": 13.89,
       "job_type": "auto",
       "gcs_imatrix_ready_count": 0,
-      "est_makespan_minutes": 88.9,
-      "projected_cu_after": 4393.21,
+      "est_makespan_minutes": 73.1,
+      "projected_cu_after": 4393.66,
       "alerts": [],
       "toolchain_cache_hits": 7,
-      "updated_utc": "2026-12-21T15:30:48Z"
+      "updated_utc": "2026-12-21T15:53:16Z"
     },
     "watchdog": {
       "schema": "pascal_factory.colab_watchdog_state.v1",
       "status": "HEALTHY",
-      "checked_utc": "2026-12-21T15:30:46Z",
+      "checked_utc": "2026-12-21T15:54:52Z",
       "stale_min": 5.0,
       "cu_floor": 500.0,
-      "cu_balance": 4397.25,
+      "cu_balance": 4396.87,
       "scheduler_active": true,
-      "scheduler_state_age_sec": 17.0,
+      "scheduler_state_age_sec": 12.4,
       "active_sessions": [
         {
-          "session_id": "colab-lane-gpu-6398",
+          "session_id": "colab-lane-gpu-7924",
           "tier": "T4",
-          "active_slug": "qwen3.5-2b",
+          "active_slug": "phi-4-mini-reasoning-4b",
           "stage": "running_worker",
-          "hb_age_sec": -5.6,
-          "idle_output_sec": 2.9,
+          "hb_age_sec": 10.9,
+          "idle_output_sec": 2.8,
           "gpu_util_pct": 0.0,
-          "cpu_busy_pct": 100.0,
+          "cpu_busy_pct": 0.0,
           "vram_gb": 15.0,
           "ram_gb": 12.67,
           "cpu_cores": 2,
-          "disk_free_gib": 230.53,
-          "last_log_line": "[CMD] /usr/bin/python3 /content/pf_toolchain/llama.cpp/convert_hf_to_gguf.py /content/pf_work/qwen3.5-2b/src --outfile /content/pf_work/qwen3.5-2b/qwen3.5-2b.tm"
+          "disk_free_gib": 222.48,
+          "last_log_line": "Writing:  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 5.43G/7.67G [01:39<00:22, 101Mbyte/s]"
         }
       ],
       "active_session_count": 1,
@@ -4111,7 +4139,7 @@
         "F16C"
       ],
       "idle": true,
-      "vram_used_mib": 786,
+      "vram_used_mib": 743,
       "vram_total_mib": 49152,
       "gpus": [
         {
@@ -4125,10 +4153,10 @@
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 46,
-          "mem_used_mib": 779,
+          "temp_c": 45,
+          "mem_used_mib": 736,
           "mem_total_mib": 24576,
-          "util_pct": 1
+          "util_pct": 7
         }
       ]
     }
@@ -4136,27 +4164,27 @@
   "colab_watchdog": {
     "schema": "pascal_factory.colab_watchdog_state.v1",
     "status": "HEALTHY",
-    "checked_utc": "2026-12-21T15:30:46Z",
+    "checked_utc": "2026-12-21T15:54:52Z",
     "stale_min": 5.0,
     "cu_floor": 500.0,
-    "cu_balance": 4397.25,
+    "cu_balance": 4396.87,
     "scheduler_active": true,
-    "scheduler_state_age_sec": 17.0,
+    "scheduler_state_age_sec": 12.4,
     "active_sessions": [
       {
-        "session_id": "colab-lane-gpu-6398",
+        "session_id": "colab-lane-gpu-7924",
         "tier": "T4",
-        "active_slug": "qwen3.5-2b",
+        "active_slug": "phi-4-mini-reasoning-4b",
         "stage": "running_worker",
-        "hb_age_sec": -5.6,
-        "idle_output_sec": 2.9,
+        "hb_age_sec": 10.9,
+        "idle_output_sec": 2.8,
         "gpu_util_pct": 0.0,
-        "cpu_busy_pct": 100.0,
+        "cpu_busy_pct": 0.0,
         "vram_gb": 15.0,
         "ram_gb": 12.67,
         "cpu_cores": 2,
-        "disk_free_gib": 230.53,
-        "last_log_line": "[CMD] /usr/bin/python3 /content/pf_toolchain/llama.cpp/convert_hf_to_gguf.py /content/pf_work/qwen3.5-2b/src --outfile /content/pf_work/qwen3.5-2b/qwen3.5-2b.tm"
+        "disk_free_gib": 222.48,
+        "last_log_line": "Writing:  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 5.43G/7.67G [01:39<00:22, 101Mbyte/s]"
       }
     ],
     "active_session_count": 1,
