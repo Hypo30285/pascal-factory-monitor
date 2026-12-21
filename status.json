@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T02:20:19Z",
+  "generated_utc": "2026-12-21T02:21:35Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
@@ -36,10 +36,10 @@
     "total_vram_gb": 584.0,
     "models_total": 36,
     "models_completed": 7,
-    "models_in_progress": 7,
+    "models_in_progress": 8,
     "models_qat_fallback": 10,
     "live_rate_usd_hr": 16.93,
-    "est_spend_usd": 32.02
+    "est_spend_usd": 32.38
   },
   "jobs": [
     {
@@ -53,8 +53,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2440.6,
-      "est_cost_usd": 1.5,
+      "elapsed_s": 2516.6,
+      "est_cost_usd": 1.54,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
@@ -72,8 +72,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 7718.6,
-      "est_cost_usd": 4.74,
+      "elapsed_s": 7794.6,
+      "est_cost_usd": 4.79,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -110,8 +110,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1376.6,
-      "est_cost_usd": 0.15,
+      "elapsed_s": 1452.6,
+      "est_cost_usd": 0.16,
       "model_slugs": [
         "foreman-0.8b-pf"
       ],
@@ -146,8 +146,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3775.6,
-      "est_cost_usd": 1.1,
+      "elapsed_s": 3851.6,
+      "est_cost_usd": 1.12,
       "model_slugs": [
         "qwen3-32b",
         "deepseek-r1-distill-qwen-32b"
@@ -165,8 +165,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3878.6,
-      "est_cost_usd": 1.13,
+      "elapsed_s": 3954.6,
+      "est_cost_usd": 1.15,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
         "glm-4.7-flash"
@@ -184,8 +184,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2602.6,
-      "est_cost_usd": 3.47,
+      "elapsed_s": 2678.6,
+      "est_cost_usd": 3.57,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -202,8 +202,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2593.6,
-      "est_cost_usd": 0.69,
+      "elapsed_s": 2669.6,
+      "est_cost_usd": 0.71,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -257,7 +257,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 349.3,
+      "elapsed_s": 425.3,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "ornith-1.5-35b-a3b",
@@ -276,8 +276,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 182.6,
-      "est_cost_usd": 0.11,
+      "elapsed_s": 258.6,
+      "est_cost_usd": 0.16,
       "model_slugs": [
         "nemotron-3.5-bolt-e4b",
         "nemotron-3.5-bolt-e2b",
@@ -296,8 +296,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.99,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 147.6,
-      "est_cost_usd": 0.04,
+      "elapsed_s": 223.6,
+      "est_cost_usd": 0.06,
       "model_slugs": [
         "qwen4-35b-a3b"
       ],
@@ -314,8 +314,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 161.6,
-      "est_cost_usd": 0.05,
+      "elapsed_s": 237.6,
+      "est_cost_usd": 0.07,
       "model_slugs": [
         "qwen3-14b",
         "qwen3-8b",
@@ -336,7 +336,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 339.9,
+      "elapsed_s": 416.0,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "phi-4-reasoning-14b",
@@ -355,7 +355,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 337.4,
+      "elapsed_s": 413.5,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "deepseek-r1-distill-qwen-14b",
@@ -374,7 +374,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 92.8,
+      "elapsed_s": 168.8,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "inkling-2-mini"
@@ -392,7 +392,7 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.52,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 90.6,
+      "elapsed_s": 166.7,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "cellgemma-e4b",
@@ -975,7 +975,7 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "queued",
+      "current_stage": "download",
       "completed_stages": [],
       "train_note": "",
       "artifacts": [],
