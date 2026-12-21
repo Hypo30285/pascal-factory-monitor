@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T02:02:25Z",
+  "generated_utc": "2026-12-21T02:08:31Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
@@ -17,28 +17,29 @@
     "QAT_FALLBACK: 5 flint-40b-a2.5b (direct_imatrix_quant_fallback:ValueError)",
     "QAT_FALLBACK: 6A qwen3-32b (direct_imatrix_quant_fallback:RuntimeError)",
     "QAT_FALLBACK: 7A qwen3-coder-30b-a3b (direct_imatrix_quant_fallback:RuntimeError)",
+    "QAT_FALLBACK: 7B glm-4.7-flash (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 11B lfm2.5-24b-a2b (direct_imatrix_quant_fallback:ValueError)",
     "QAT_FALLBACK: 11A minicpm5-15b-a2.5b (direct_imatrix_quant_fallback:ValueError)",
     "QAT_FALLBACK: 12 minicpm5-2b (direct_imatrix_quant_fallback:AcceleratorError)"
   ],
   "summary": {
     "jobs_total": 11,
-    "jobs_running": 9,
+    "jobs_running": 8,
     "jobs_pending": 0,
     "jobs_stalled_pending": 0,
-    "jobs_succeeded": 2,
+    "jobs_succeeded": 3,
     "jobs_failed": 0,
     "jobs_cancelled": 0,
-    "active_gpus": 10,
+    "active_gpus": 9,
     "total_gpus": 12,
-    "active_vram_gb": 280.0,
+    "active_vram_gb": 240.0,
     "total_vram_gb": 336.0,
     "models_total": 17,
-    "models_completed": 5,
+    "models_completed": 6,
     "models_in_progress": 8,
-    "models_qat_fallback": 9,
-    "live_rate_usd_hr": 16.13,
-    "est_spend_usd": 27.79
+    "models_qat_fallback": 10,
+    "live_rate_usd_hr": 13.73,
+    "est_spend_usd": 29.28
   },
   "jobs": [
     {
@@ -52,8 +53,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1366.0,
-      "est_cost_usd": 0.84,
+      "elapsed_s": 1732.5,
+      "est_cost_usd": 1.06,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
@@ -71,8 +72,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 6644.0,
-      "est_cost_usd": 4.08,
+      "elapsed_s": 7010.5,
+      "est_cost_usd": 4.3,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -109,8 +110,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 302.0,
-      "est_cost_usd": 0.03,
+      "elapsed_s": 668.5,
+      "est_cost_usd": 0.07,
       "model_slugs": [
         "foreman-0.8b-pf"
       ],
@@ -127,8 +128,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2731.0,
-      "est_cost_usd": 0.8,
+      "elapsed_s": 3097.5,
+      "est_cost_usd": 0.9,
       "model_slugs": [
         "flint-40b-a2.5b"
       ],
@@ -145,8 +146,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2701.0,
-      "est_cost_usd": 0.79,
+      "elapsed_s": 3067.5,
+      "est_cost_usd": 0.89,
       "model_slugs": [
         "qwen3-32b",
         "deepseek-r1-distill-qwen-32b"
@@ -164,8 +165,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2804.0,
-      "est_cost_usd": 0.82,
+      "elapsed_s": 3170.5,
+      "est_cost_usd": 0.92,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
         "glm-4.7-flash"
@@ -183,8 +184,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1528.0,
-      "est_cost_usd": 2.04,
+      "elapsed_s": 1894.5,
+      "est_cost_usd": 2.53,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -201,8 +202,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1519.0,
-      "est_cost_usd": 0.41,
+      "elapsed_s": 1885.5,
+      "est_cost_usd": 0.5,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -218,9 +219,9 @@
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
-      "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 6608.0,
-      "est_cost_usd": 4.41,
+      "state": "JOB_STATE_SUCCEEDED",
+      "elapsed_s": 6748.0,
+      "est_cost_usd": 4.5,
       "model_slugs": [
         "minicpm5-15b-a2.5b",
         "lfm2.5-24b-a2b"
@@ -395,12 +396,13 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "quantize",
+      "current_stage": "final_upload",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
         "imatrix",
+        "quantize",
         "train"
       ],
       "train_note": "direct_imatrix_quant_fallback:ValueError",
@@ -457,10 +459,10 @@
         "c0_oracle",
         "dequant",
         "download",
+        "final_upload",
         "imatrix",
         "quantize",
-        "train",
-        "final_upload"
+        "train"
       ],
       "train_note": "direct_imatrix_quant_fallback:RuntimeError",
       "artifacts": [
@@ -492,9 +494,14 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "queued",
-      "completed_stages": [],
-      "train_note": "",
+      "current_stage": "imatrix",
+      "completed_stages": [
+        "c0_oracle",
+        "dequant",
+        "download",
+        "train"
+      ],
+      "train_note": "direct_imatrix_quant_fallback:OutOfMemoryError",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/GLM-4.7-Flash-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -586,17 +593,27 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "final_upload",
+      "current_stage": "completed",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
+        "final_upload",
         "imatrix",
         "quantize",
         "train"
       ],
       "train_note": "direct_imatrix_quant_fallback:ValueError",
-      "artifacts": [],
+      "artifacts": [
+        {
+          "name": "lfm2.5-24b-a2b-PF-Q4_K.gguf",
+          "sha256_12": "a7c8f562a335"
+        },
+        {
+          "name": "lfm2.5-24b-a2b-PF-Q6_K.gguf",
+          "sha256_12": "e2f6d9873902"
+        }
+      ],
       "target_hf_repo": "Beer-Gut-Boomer/LFM2.5-24B-A2B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PRIVATE_AMBER",
       "gdrive_backed_up": false
