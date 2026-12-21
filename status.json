@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T04:05:55Z",
+  "generated_utc": "2026-12-21T04:06:39Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -33,10 +33,10 @@
   "summary": {
     "jobs_total": 20,
     "jobs_running": 9,
-    "jobs_pending": 0,
+    "jobs_pending": 1,
     "jobs_stalled_pending": 0,
     "jobs_succeeded": 6,
-    "jobs_failed": 3,
+    "jobs_failed": 2,
     "jobs_cancelled": 2,
     "active_gpus": 10,
     "total_gpus": 21,
@@ -47,7 +47,7 @@
     "models_in_progress": 12,
     "models_qat_fallback": 18,
     "live_rate_usd_hr": 15.98,
-    "est_spend_usd": 64.56
+    "est_spend_usd": 64.79
   },
   "jobs": [
     {
@@ -61,8 +61,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 8776.2,
-      "est_cost_usd": 5.39,
+      "elapsed_s": 8820.0,
+      "est_cost_usd": 5.41,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
@@ -80,8 +80,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 14054.2,
-      "est_cost_usd": 8.63,
+      "elapsed_s": 14098.0,
+      "est_cost_usd": 8.65,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -154,8 +154,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 10111.2,
-      "est_cost_usd": 2.95,
+      "elapsed_s": 10155.0,
+      "est_cost_usd": 2.96,
       "model_slugs": [
         "qwen3-32b",
         "deepseek-r1-distill-qwen-32b"
@@ -192,8 +192,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 8938.2,
-      "est_cost_usd": 11.92,
+      "elapsed_s": 8982.0,
+      "est_cost_usd": 11.98,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -210,8 +210,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1145.2,
-      "est_cost_usd": 0.31,
+      "elapsed_s": 1189.0,
+      "est_cost_usd": 0.32,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -265,8 +265,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 5529.2,
-      "est_cost_usd": 3.69,
+      "elapsed_s": 5573.0,
+      "est_cost_usd": 3.72,
       "model_slugs": [
         "ornith-1.5-35b-a3b",
         "ornith-1.5-9b"
@@ -284,8 +284,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.65,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3731.2,
-      "est_cost_usd": 0.67,
+      "elapsed_s": 3775.0,
+      "est_cost_usd": 0.68,
       "model_slugs": [
         "nemotron-3.5-bolt-e4b",
         "nemotron-3.5-bolt-e2b",
@@ -322,8 +322,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 6497.2,
-      "est_cost_usd": 1.9,
+      "elapsed_s": 6541.0,
+      "est_cost_usd": 1.91,
       "model_slugs": [
         "qwen3-14b",
         "qwen3-8b",
@@ -363,8 +363,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.65,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 5993.2,
-      "est_cost_usd": 1.08,
+      "elapsed_s": 6037.0,
+      "est_cost_usd": 1.09,
       "model_slugs": [
         "deepseek-r1-distill-qwen-14b",
         "deepseek-r1-distill-qwen-7b"
@@ -411,7 +411,7 @@
     },
     {
       "job_id": "job-21",
-      "short_id": "696640",
+      "short_id": "952384",
       "region": "asia-northeast3",
       "machine_type": "n1-highmem-32",
       "accelerator_type": "NVIDIA_TESLA_T4",
@@ -419,13 +419,13 @@
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
-      "state": "JOB_STATE_FAILED",
-      "elapsed_s": 903.0,
-      "est_cost_usd": 0.26,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 105.9,
+      "est_cost_usd": 0.0,
       "model_slugs": [
         "mistral-5-nano-95b-a7b-uncensored"
       ],
-      "error_summary": "The replica workerpool0-0 exited with a non-zero status of 1. Termination reason: Error. To find out more about why your job exited please c"
+      "error_summary": ""
     }
   ],
   "models": [
@@ -1570,7 +1570,7 @@
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-21T04:05:49Z",
+    "updated_utc": "2026-12-21T04:06:32Z",
     "cu_source": "cli_live",
     "summary": {
       "cu_balance": 4417.88,
@@ -1592,7 +1592,7 @@
       "projected_cu_after": 4395.75,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
-      "z420_vram_used_mib": 777,
+      "z420_vram_used_mib": 826,
       "z420_vram_total_mib": 49152,
       "z420_idle": true
     },
@@ -2266,7 +2266,7 @@
         "F16C"
       ],
       "idle": true,
-      "vram_used_mib": 777,
+      "vram_used_mib": 826,
       "vram_total_mib": 49152,
       "gpus": [
         {
@@ -2280,10 +2280,10 @@
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 44,
-          "mem_used_mib": 770,
+          "temp_c": 43,
+          "mem_used_mib": 819,
           "mem_total_mib": 24576,
-          "util_pct": 7
+          "util_pct": 5
         }
       ]
     }
