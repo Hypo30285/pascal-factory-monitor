@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T01:23:13Z",
+  "generated_utc": "2026-12-21T01:27:34Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
@@ -13,6 +13,8 @@
   "watchdog_alerts": [
     "QAT_FALLBACK: 1 nemotron-3.5-lightning-30b-a3b (direct_imatrix_quant_fallback:ValueError)",
     "QAT_FALLBACK: 3A gemma-4-26b-a4b-it (direct_imatrix_quant_fallback:ValueError)",
+    "QAT_FALLBACK: 5 flint-40b-a2.5b (direct_imatrix_quant_fallback:ValueError)",
+    "QAT_FALLBACK: 6A qwen3-32b (direct_imatrix_quant_fallback:RuntimeError)",
     "QAT_FALLBACK: 7A qwen3-coder-30b-a3b (direct_imatrix_quant_fallback:RuntimeError)",
     "QAT_FALLBACK: 11B lfm2.5-24b-a2b (direct_imatrix_quant_fallback:ValueError)",
     "QAT_FALLBACK: 11A minicpm5-15b-a2.5b (direct_imatrix_quant_fallback:ValueError)",
@@ -20,20 +22,22 @@
   ],
   "summary": {
     "jobs_total": 11,
-    "jobs_running": 7,
+    "jobs_running": 10,
     "jobs_pending": 0,
     "jobs_stalled_pending": 0,
     "jobs_succeeded": 1,
     "jobs_failed": 0,
-    "jobs_cancelled": 3,
-    "active_gpus": 8,
+    "jobs_cancelled": 0,
+    "active_gpus": 11,
     "total_gpus": 12,
+    "active_vram_gb": 320.0,
+    "total_vram_gb": 336.0,
     "models_total": 17,
     "models_completed": 3,
     "models_in_progress": 10,
-    "models_qat_fallback": 6,
-    "live_rate_usd_hr": 15.78,
-    "est_spend_usd": 26.92
+    "models_qat_fallback": 8,
+    "live_rate_usd_hr": 18.93,
+    "est_spend_usd": 25.67
   },
   "jobs": [
     {
@@ -41,12 +45,14 @@
       "short_id": "958080",
       "region": "us-central1",
       "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4310.0,
-      "est_cost_usd": 2.65,
+      "elapsed_s": 4571.2,
+      "est_cost_usd": 2.81,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
@@ -58,12 +64,14 @@
       "short_id": "117056",
       "region": "us-central1",
       "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4292.0,
-      "est_cost_usd": 2.63,
+      "elapsed_s": 4553.2,
+      "est_cost_usd": 2.8,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -75,12 +83,14 @@
       "short_id": "281920",
       "region": "us-central1",
       "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2603.0,
-      "est_cost_usd": 1.6,
+      "elapsed_s": 2864.2,
+      "est_cost_usd": 1.76,
       "model_slugs": [
         "gemma-4-26b-a4b-it",
         "muse-glimmer-1.5-30b"
@@ -92,12 +102,14 @@
       "short_id": "730752",
       "region": "us-west1",
       "machine_type": "n1-highmem-8",
+      "accelerator_type": "NVIDIA_TESLA_V100",
+      "gpu_short": "V100",
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.99,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 173.0,
-      "est_cost_usd": 0.05,
+      "elapsed_s": 434.2,
+      "est_cost_usd": 0.12,
       "model_slugs": [
         "foreman-0.8b-pf"
       ],
@@ -105,65 +117,73 @@
     },
     {
       "job_id": "job-05",
-      "short_id": "323008",
+      "short_id": "023424",
       "region": "asia-northeast1",
       "machine_type": "n1-highmem-32",
+      "accelerator_type": "NVIDIA_TESLA_T4",
+      "gpu_short": "T4",
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
-      "state": "JOB_STATE_CANCELLED",
-      "elapsed_s": 3401.8,
-      "est_cost_usd": 0.99,
+      "state": "JOB_STATE_RUNNING",
+      "elapsed_s": 640.2,
+      "est_cost_usd": 0.19,
       "model_slugs": [
         "flint-40b-a2.5b"
       ],
-      "error_summary": "CANCELED"
+      "error_summary": ""
     },
     {
       "job_id": "job-06",
-      "short_id": "067712",
+      "short_id": "187328",
       "region": "europe-west2",
       "machine_type": "n1-highmem-32",
+      "accelerator_type": "NVIDIA_TESLA_T4",
+      "gpu_short": "T4",
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
-      "state": "JOB_STATE_CANCELLED",
-      "elapsed_s": 3400.6,
-      "est_cost_usd": 0.99,
+      "state": "JOB_STATE_RUNNING",
+      "elapsed_s": 610.2,
+      "est_cost_usd": 0.18,
       "model_slugs": [
         "qwen3-32b",
         "deepseek-r1-distill-qwen-32b"
       ],
-      "error_summary": "CANCELED"
+      "error_summary": ""
     },
     {
       "job_id": "job-07",
-      "short_id": "979392",
+      "short_id": "720576",
       "region": "asia-northeast3",
       "machine_type": "n1-highmem-32",
+      "accelerator_type": "NVIDIA_TESLA_T4",
+      "gpu_short": "T4",
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
-      "state": "JOB_STATE_CANCELLED",
-      "elapsed_s": 3376.9,
-      "est_cost_usd": 0.98,
+      "state": "JOB_STATE_RUNNING",
+      "elapsed_s": 713.2,
+      "est_cost_usd": 0.21,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
         "glm-4.7-flash"
       ],
-      "error_summary": "CANCELED"
+      "error_summary": ""
     },
     {
       "job_id": "job-09",
       "short_id": "934848",
       "region": "asia-southeast1",
       "machine_type": "a2-highgpu-2g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
       "accelerator_count": 2,
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4263.0,
-      "est_cost_usd": 5.68,
+      "elapsed_s": 4524.2,
+      "est_cost_usd": 6.03,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -174,12 +194,14 @@
       "short_id": "200256",
       "region": "us-east1",
       "machine_type": "n1-highmem-32",
+      "accelerator_type": "NVIDIA_TESLA_T4",
+      "gpu_short": "T4",
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3728.0,
-      "est_cost_usd": 0.99,
+      "elapsed_s": 3989.2,
+      "est_cost_usd": 1.06,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -190,12 +212,14 @@
       "short_id": "715584",
       "region": "asia-southeast1",
       "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4256.0,
-      "est_cost_usd": 2.84,
+      "elapsed_s": 4517.2,
+      "est_cost_usd": 3.01,
       "model_slugs": [
         "minicpm5-15b-a2.5b",
         "lfm2.5-24b-a2b"
@@ -207,6 +231,8 @@
       "short_id": "236224",
       "region": "asia-east1",
       "machine_type": "n1-highmem-8",
+      "accelerator_type": "NVIDIA_TESLA_V100",
+      "gpu_short": "V100",
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.09,
@@ -329,9 +355,10 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "imatrix",
+      "current_stage": "quantize",
       "completed_stages": [
-        "download"
+        "download",
+        "imatrix"
       ],
       "train_note": "",
       "artifacts": [],
@@ -354,9 +381,14 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "download",
-      "completed_stages": [],
-      "train_note": "",
+      "current_stage": "imatrix",
+      "completed_stages": [
+        "c0_oracle",
+        "dequant",
+        "download",
+        "train"
+      ],
+      "train_note": "direct_imatrix_quant_fallback:ValueError",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Flint-40B-A2.5B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -377,12 +409,14 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "c0_oracle",
+      "current_stage": "imatrix",
       "completed_stages": [
+        "c0_oracle",
         "dequant",
-        "download"
+        "download",
+        "train"
       ],
-      "train_note": "",
+      "train_note": "direct_imatrix_quant_fallback:RuntimeError",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-32B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -599,7 +633,7 @@
         "Q4_K"
       ],
       "z420_execution_engine": "CPU_ONLY_AVX1_BASE_0_MIB_VRAM",
-      "current_stage": "train",
+      "current_stage": "download",
       "completed_stages": [
         "download"
       ],

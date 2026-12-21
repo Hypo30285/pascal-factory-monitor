@@ -467,8 +467,8 @@
         k2.appendChild(el("div", "kpi-label", "Active Cloud GPUs"));
         const activeGpus = s.active_gpus || 0;
         const totalGpus = s.total_gpus || 0;
-        k2.appendChild(el("div", "kpi-val", activeGpus + " / " + totalGpus + " A100"));
-        k2.appendChild(el("div", "kpi-sub", (activeGpus * 40) + " / " + (totalGpus * 40) + " GB HBM2"));
+        k2.appendChild(el("div", "kpi-val", activeGpus + " / " + totalGpus + " GPUs"));
+        k2.appendChild(el("div", "kpi-sub", (s.active_vram_gb != null ? s.active_vram_gb : activeGpus * 40) + " / " + (s.total_vram_gb != null ? s.total_vram_gb : totalGpus * 40) + " GB VRAM"));
         const b2 = el("div", "bar-track");
         const f2 = el("div", "bar-fill bar-ok");
         f2.style.width = (totalGpus ? Math.min(100, Math.round((activeGpus / totalGpus) * 100)) : 0) + "%";
@@ -535,7 +535,7 @@
           top.appendChild(el("span", stateBadgeClass(j.state), String(j.state || "UNKNOWN").replace("JOB_STATE_", "")));
           card.appendChild(top);
 
-          card.appendChild(el("div", "job-meta", j.region + " · " + j.machine_type + " (" + j.accelerator_count + "× A100 " + j.total_vram_gb + " GB)"));
+          card.appendChild(el("div", "job-meta", j.region + " · " + j.machine_type + " (" + j.accelerator_count + "× " + (j.gpu_short || "A100") + " " + j.total_vram_gb + " GB)"));
           card.appendChild(el("div", "job-meta", "Elapsed " + fmtDuration(j.elapsed_s || 0) + " · Rate $" + Number(j.spot_rate_usd_hr || 0).toFixed(2) + "/hr · Est $" + Number(j.est_cost_usd || 0).toFixed(2)));
           if (j.error_summary) {
             card.appendChild(el("div", "note-line", "Error: " + j.error_summary));
