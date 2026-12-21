@@ -52,6 +52,26 @@
       align-items: center;
       justify-content: space-between;
     }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid #00b4ff;
+      flex: 0 0 auto;
+      display: block;
+    }
+    .brand-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .brand-link:hover { text-decoration: underline; }
     .title-block h1 {
       margin: 0;
       font-size: 1.15rem;
@@ -327,9 +347,12 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div class="title-block">
-        <h1 id="hdr-title">Pascal Factory by Beer_Gut_Boomer — Cloud Adaptation Monitor</h1>
-        <p class="subtitle" id="hdr-subtitle">Static read-only telemetry feed for mobile &amp; collaborator viewing</p>
+      <div class="brand-row">
+        <img class="brand-icon" src="assets/gp102_race_icon.png" alt="Pascal Factory" onerror="this.style.display='none'">
+        <div class="title-block">
+          <h1 id="hdr-title">Pascal Factory by Beer_Gut_Boomer — Cloud Adaptation Monitor</h1>
+          <p class="subtitle" id="hdr-subtitle">Static read-only telemetry feed · <a class="brand-link" href="https://github.com/Hypo30285/Pascal-Factory" target="_blank" rel="noopener noreferrer">GitHub Hub</a> · <a class="brand-link" href="https://huggingface.co/Beer-Gut-Boomer" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
+        </div>
       </div>
       <div class="badges">
         <span class="badge badge-ro">READ-ONLY MONITOR · NO INTERACTIVE CONTROLS</span>
