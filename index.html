@@ -948,7 +948,9 @@
           kc3.appendChild(el("div", "kpi-label", "CU Burn Rate"));
           kc3.appendChild(el("div", "kpi-val", Number(cs.cu_rate_hr || 0).toFixed(2) + " /hr"));
           const estTot = typeof cs.est_total_cu === "number" ? cs.est_total_cu.toFixed(1) + " CU est" : "0.00 live";
-          kc3.appendChild(el("div", "kpi-sub", estTot + " · saved " + Number(cs.est_z420_saved_cu || 0).toFixed(1) + " CU"));
+          const splitSaved = Number(cs.est_stage_split_saved_cu || 0);
+          const gibPerCu = typeof cs.avg_throughput_gib_per_cu === "number" ? " · " + cs.avg_throughput_gib_per_cu.toFixed(1) + " GiB/CU" : "";
+          kc3.appendChild(el("div", "kpi-sub", estTot + " · saved " + (Number(cs.est_z420_saved_cu || 0) + splitSaved).toFixed(1) + " CU" + gibPerCu));
           kGrid.appendChild(kc3);
 
           const kc4 = el("div", "kpi");
