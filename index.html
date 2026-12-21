@@ -342,6 +342,132 @@
     .alert-banner-item {
       margin: 2px 0;
     }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+      padding: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .tab-btn.active {
+      background: #0d253a;
+      color: var(--text);
+      border-color: #0284c7;
+    }
+    .tab-pill {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #1a283d;
+      border: 1px solid var(--border-hi);
+      color: var(--muted);
+    }
+    .tab-btn.active .tab-pill {
+      background: #082f49;
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .tab-pill.live {
+      background: #082815;
+      border-color: #16a34a;
+      color: #86efac;
+    }
+    .tab-panel.hidden {
+      display: none;
+    }
+
+    .isa-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .isa-chip {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: #112238;
+      border: 1px solid #2b4569;
+      color: #bae6fd;
+    }
+    .isa-chip-ban {
+      background: #2f0d0d;
+      border-color: #dc2626;
+      color: #fca5a5;
+    }
+    .gpu-mini {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #0b111b;
+      border: 1px solid #1e2a3c;
+    }
+    .gpu-mini-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .z420-card {
+      border-color: #1d4ed8;
+      background: linear-gradient(180deg, #0f1728 0%, #0f1622 100%);
+    }
+    .empty-card {
+      background: var(--surface);
+      border: 1px dashed var(--border-hi);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .cell-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+    }
   </style>
 </head>
 <body>
@@ -364,32 +490,93 @@
     <div class="error-banner" id="err-banner"></div>
     <div class="alert-banner" id="watchdog-alert-banner" role="alert"></div>
 
-    <section class="kpi-grid" id="kpi-grid" aria-label="Campaign Summary"></section>
-
-    <div class="section-head">
-      <h2>Cloud Compute Jobs</h2>
-      <span class="section-note" id="jobs-note">Waiting for telemetry…</span>
+    <div class="tab-bar" role="tablist" aria-label="Monitor Fleet Views">
+      <button type="button" class="tab-btn active" id="tab-gcp" role="tab" aria-selected="true" aria-controls="panel-gcp" tabindex="0">
+        <span>Google Cloud (Vertex AI)</span>
+        <span class="tab-pill" id="tab-pill-gcp">0R</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-colab" role="tab" aria-selected="false" aria-controls="panel-colab" tabindex="-1">
+        <span>Active Colab Sessions &amp; Z420 Fleet</span>
+        <span class="tab-pill" id="tab-pill-colab">0 / 3</span>
+      </button>
     </div>
-    <section class="jobs-grid" id="jobs-grid" aria-label="Vertex AI Jobs"></section>
 
-    <div class="section-head">
-      <h2>Model Adaptation Pipeline</h2>
-      <span class="section-note" id="pipeline-order-note">Highest-Precision BF16/F32 → QAT-LoRA (merged to BF16) → BF16/F32-Only imatrix (64 chunks) → Single-Pass Pascal Best-Practice Quant → GDrive + HF</span>
+    <div id="panel-gcp" class="tab-panel" role="tabpanel" aria-labelledby="tab-gcp">
+      <section class="kpi-grid" id="kpi-grid" aria-label="Campaign Summary"></section>
+
+      <div class="section-head">
+        <h2>Cloud Compute Jobs</h2>
+        <span class="section-note" id="jobs-note">Waiting for telemetry…</span>
+      </div>
+      <section class="jobs-grid" id="jobs-grid" aria-label="Vertex AI Jobs"></section>
+
+      <div class="section-head">
+        <h2>Model Adaptation Pipeline</h2>
+        <span class="section-note" id="pipeline-order-note">Highest-Precision BF16/F32 → QAT-LoRA (merged to BF16) → BF16/F32-Only imatrix (64 chunks) → Single-Pass Pascal Best-Practice Quant → GDrive + HF</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Slot</th>
+              <th>Model</th>
+              <th>Quant Target</th>
+              <th>Z420 Target Engine</th>
+              <th>Stage Progress</th>
+              <th>Verified Artifacts (SHA-256)</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Slot</th>
-            <th>Model</th>
-            <th>Quant Target</th>
-            <th>Z420 Target Engine</th>
-            <th>Stage Progress</th>
-            <th>Verified Artifacts (SHA-256)</th>
-          </tr>
-        </thead>
-        <tbody id="models-tbody"></tbody>
-      </table>
+
+    <div id="panel-colab" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-colab">
+      <section class="kpi-grid" id="colab-kpi-grid" aria-label="Colab and Z420 Summary"></section>
+
+      <div class="section-head">
+        <h2>Active Sessions &amp; Hardware Nodes</h2>
+        <span class="section-note" id="colab-sessions-note">Waiting for Colab &amp; Z420 telemetry…</span>
+      </div>
+      <section class="jobs-grid" id="colab-sessions-grid" aria-label="Active Colab Sessions and Z420 Node"></section>
+
+      <div class="section-head">
+        <h2>Colab Transfer &amp; Hybrid Scheduler Queue</h2>
+        <span class="section-note" id="colab-queue-note">Zero-collision lock · V100 BANNED · reserve floor enforced</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Assigned Lane</th>
+              <th>Vertex Lock</th>
+              <th>BF16 GB</th>
+              <th>Target Quants</th>
+              <th>Stage Progress / Est CU</th>
+            </tr>
+          </thead>
+          <tbody id="colab-queue-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-head">
+        <h2>Data Center Toolchain Cache</h2>
+        <span class="section-note" id="colab-toolchain-note">GCS _toolchains/ v6 FP64 bundles</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Toolchain Bundle</th>
+              <th>Format</th>
+              <th>Size (MB)</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="colab-toolchain-tbody"></tbody>
+        </table>
+      </div>
     </div>
 
     <footer class="footer">
@@ -406,6 +593,69 @@
       const LIVE_URL = metaLive ? (metaLive.getAttribute("content") || "").trim() : "";
       let lastData = null;
       let lastSource = "";
+      let activeTab = "gcp";
+
+      const TAB_IDS = ["gcp", "colab"];
+
+      function setActiveTab(tabKey, updateHash) {
+        const key = TAB_IDS.indexOf(tabKey) >= 0 ? tabKey : "gcp";
+        activeTab = key;
+        for (let i = 0; i < TAB_IDS.length; i++) {
+          const id = TAB_IDS[i];
+          const btn = document.getElementById("tab-" + id);
+          const panel = document.getElementById("panel-" + id);
+          const isSel = id === key;
+          if (btn) {
+            btn.classList.toggle("active", isSel);
+            btn.setAttribute("aria-selected", isSel ? "true" : "false");
+            btn.setAttribute("tabindex", isSel ? "0" : "-1");
+          }
+          if (panel) {
+            panel.classList.toggle("hidden", !isSel);
+          }
+        }
+        if (updateHash) {
+          const targetHash = "#" + key;
+          if (window.location.hash !== targetHash) {
+            try {
+              window.history.replaceState(null, "", targetHash);
+            } catch (_e) {
+              window.location.hash = key;
+            }
+          }
+        }
+      }
+
+      function initTabs() {
+        for (let i = 0; i < TAB_IDS.length; i++) {
+          const id = TAB_IDS[i];
+          const btn = document.getElementById("tab-" + id);
+          if (!btn) continue;
+          btn.addEventListener("click", function () {
+            setActiveTab(id, true);
+          });
+          btn.addEventListener("keydown", function (ev) {
+            let nextIdx = -1;
+            if (ev.key === "ArrowRight") nextIdx = (i + 1) % TAB_IDS.length;
+            else if (ev.key === "ArrowLeft") nextIdx = (i - 1 + TAB_IDS.length) % TAB_IDS.length;
+            else if (ev.key === "Home") nextIdx = 0;
+            else if (ev.key === "End") nextIdx = TAB_IDS.length - 1;
+            if (nextIdx >= 0) {
+              ev.preventDefault();
+              const nextId = TAB_IDS[nextIdx];
+              setActiveTab(nextId, true);
+              const nb = document.getElementById("tab-" + nextId);
+              if (nb) nb.focus();
+            }
+          });
+        }
+        window.addEventListener("hashchange", function () {
+          const h = (window.location.hash || "").replace("#", "").toLowerCase();
+          if (TAB_IDS.indexOf(h) >= 0) setActiveTab(h, false);
+        });
+        const initHash = (window.location.hash || "").replace("#", "").toLowerCase();
+        setActiveTab(TAB_IDS.indexOf(initHash) >= 0 ? initHash : "gcp", false);
+      }
 
       function el(tag, cls, txt) {
         const node = document.createElement(tag);
@@ -641,6 +891,323 @@
         }
       }
 
+      function renderColab(d) {
+        const c = d.colab || {};
+        const cs = c.summary || {};
+        const z = c.z420 || {};
+        const sessions = Array.isArray(c.sessions) ? c.sessions : [];
+        const queue = Array.isArray(c.queue) ? c.queue : [];
+        const toolchains = Array.isArray(c.toolchains) ? c.toolchains : [];
+
+        // Update tab pills
+        const gcpPill = document.getElementById("tab-pill-gcp");
+        if (gcpPill) {
+          const gs = d.summary || {};
+          gcpPill.textContent = (gs.jobs_running || 0) + "R" + ((gs.jobs_pending || 0) ? " / " + gs.jobs_pending + "P" : "");
+          gcpPill.className = "tab-pill" + ((gs.jobs_running || 0) > 0 ? " live" : "");
+        }
+        const colabPill = document.getElementById("tab-pill-colab");
+        const actSess = cs.active_sessions || 0;
+        const maxSess = cs.max_sessions || 3;
+        if (colabPill) {
+          colabPill.textContent = actSess + " / " + maxSess;
+          colabPill.className = "tab-pill" + (actSess > 0 ? " live" : "");
+        }
+
+        // KPIs
+        const kGrid = document.getElementById("colab-kpi-grid");
+        if (kGrid) {
+          clearNode(kGrid);
+          const bal = typeof cs.cu_balance === "number" ? cs.cu_balance : null;
+          const floor = typeof cs.cu_reserve_floor === "number" ? cs.cu_reserve_floor : 500;
+
+          const kc1 = el("div", "kpi");
+          kc1.appendChild(el("div", "kpi-label", "Colab CU Balance"));
+          kc1.appendChild(el("div", "kpi-val", bal !== null ? bal.toFixed(2) + " CU" : "—"));
+          kc1.appendChild(el("div", "kpi-sub", "Floor " + floor.toFixed(0) + " CU · " + (c.cu_source === "cli_live" ? "live CLI" : (c.cu_source || "n/a"))));
+          const cb1 = el("div", "bar-track");
+          const cf1 = el("div", "bar-fill " + (bal !== null && bal <= floor ? "bar-bad" : (bal !== null && bal <= floor + 200 ? "bar-warn" : "bar-ok")));
+          const balPct = bal !== null ? Math.min(100, Math.round((Math.max(0, bal - floor) / Math.max(1, bal)) * 100)) : 0;
+          cf1.style.width = balPct + "%";
+          cb1.appendChild(cf1);
+          kc1.appendChild(cb1);
+          kGrid.appendChild(kc1);
+
+          const kc2 = el("div", "kpi");
+          kc2.appendChild(el("div", "kpi-label", "Active Colab Sessions"));
+          kc2.appendChild(el("div", "kpi-val", actSess + " / " + maxSess));
+          kc2.appendChild(el("div", "kpi-sub", (cs.active_assignments || 0) + " CLI assigned · " + sessions.length + " tracked"));
+          const cb2 = el("div", "bar-track");
+          const cf2 = el("div", "bar-fill " + (actSess > 0 ? "bar-ok" : ""));
+          cf2.style.width = (maxSess ? Math.min(100, Math.round((actSess / maxSess) * 100)) : 0) + "%";
+          cb2.appendChild(cf2);
+          kc2.appendChild(cb2);
+          kGrid.appendChild(kc2);
+
+          const kc3 = el("div", "kpi");
+          kc3.appendChild(el("div", "kpi-label", "CU Burn Rate"));
+          kc3.appendChild(el("div", "kpi-val", Number(cs.cu_rate_hr || 0).toFixed(2) + " /hr"));
+          const estTot = typeof cs.est_total_cu === "number" ? cs.est_total_cu.toFixed(1) + " CU est" : "0.00 live";
+          kc3.appendChild(el("div", "kpi-sub", estTot + " · saved " + Number(cs.est_z420_saved_cu || 0).toFixed(1) + " CU"));
+          kGrid.appendChild(kc3);
+
+          const kc4 = el("div", "kpi");
+          kc4.appendChild(el("div", "kpi-label", "Transfer Queue"));
+          const qReady = cs.queue_ready || 0;
+          const qTot = cs.queue_total || queue.length;
+          kc4.appendChild(el("div", "kpi-val", qReady + " / " + qTot));
+          kc4.appendChild(el("div", "kpi-sub", (cs.queue_waiting || 0) + " waiting · " + (cs.queue_completed || 0) + " done"));
+          const cb4 = el("div", "bar-track");
+          const cf4 = el("div", "bar-fill");
+          cf4.style.width = (qTot ? Math.min(100, Math.round((qReady / qTot) * 100)) : 0) + "%";
+          cb4.appendChild(cf4);
+          kc4.appendChild(cb4);
+          kGrid.appendChild(kc4);
+
+          const kc5 = el("div", "kpi");
+          kc5.appendChild(el("div", "kpi-label", "Z420 Local $0 Lane"));
+          const zGpus = Array.isArray(z.gpus) ? z.gpus : [];
+          kc5.appendChild(el("div", "kpi-val", zGpus.length ? (z.idle ? "IDLE · $0/hr" : "BUSY · $0/hr") : "OFFLINE"));
+          const zUsedG = (Number(z.vram_used_mib || 0) / 1024).toFixed(1);
+          const zTotG = (Number(z.vram_total_mib || 0) / 1024).toFixed(0);
+          kc5.appendChild(el("div", "kpi-sub", zGpus.length + "× P6000 · " + zUsedG + "/" + zTotG + " GiB"));
+          kGrid.appendChild(kc5);
+
+          const kc6 = el("div", "kpi");
+          kc6.appendChild(el("div", "kpi-label", "Toolchain Cache"));
+          kc6.appendChild(el("div", "kpi-val", (cs.toolchain_count || toolchains.length) + " v6 FP64"));
+          kc6.appendChild(el("div", "kpi-sub", (cs.toolchain_cache_hits || 0) + " hits · V100: " + (cs.v100_policy || "BANNED")));
+          kGrid.appendChild(kc6);
+        }
+
+        // Sessions & Hardware Nodes Grid
+        const sGrid = document.getElementById("colab-sessions-grid");
+        const sNote = document.getElementById("colab-sessions-note");
+        if (sNote) {
+          sNote.textContent = actSess + " active Colab / " + maxSess + " max · 1 local Z420 lane · V100 HARD BANNED";
+        }
+        if (sGrid) {
+          clearNode(sGrid);
+
+          for (let i = 0; i < sessions.length; i++) {
+            const s = sessions[i];
+            const card = el("div", "job-card");
+            const top = el("div", "job-top");
+            top.appendChild(el("span", "job-id", s.session_id || "colab-vm"));
+            const st = String(s.state || "ACTIVE").toUpperCase();
+            const bCls = st === "ENDED" ? "badge badge-dim" : (st.includes("FAIL") ? "badge badge-bad" : "badge badge-ok");
+            top.appendChild(el("span", bCls, st));
+            card.appendChild(top);
+
+            const hwParts = [];
+            if (s.tier) hwParts.push("Tier " + s.tier);
+            if (s.gpu_name) hwParts.push(s.gpu_name);
+            if (s.gpu_arch) hwParts.push(s.gpu_arch);
+            if (typeof s.vram_gb === "number") hwParts.push(s.vram_gb + " GB");
+            card.appendChild(el("div", "job-meta", hwParts.length ? hwParts.join(" · ") : "Colab VM (" + (s.source || "cli") + ")"));
+
+            const resParts = [];
+            if (s.cpu_tag) resParts.push(s.cpu_tag);
+            if (typeof s.ram_gb === "number") resParts.push("RAM " + s.ram_gb + " GiB");
+            if (typeof s.disk_free_gib === "number") resParts.push("SSD " + s.disk_free_gib + " GiB free");
+            if (s.age) resParts.push("age " + s.age);
+            if (resParts.length) {
+              card.appendChild(el("div", "job-meta", resParts.join(" · ")));
+            }
+
+            if (s.toolchain_tag) {
+              card.appendChild(el("div", "job-meta", "Toolchain: " + s.toolchain_tag + (s.toolchain_cache_hit ? " (cache HIT)" : " (built)")));
+            }
+
+            const isas = Array.isArray(s.isa_detected) ? s.isa_detected : [];
+            if (isas.length) {
+              const isaRow = el("div", "isa-row");
+              for (let k = 0; k < isas.length; k++) {
+                isaRow.appendChild(el("span", "isa-chip", isas[k]));
+              }
+              card.appendChild(isaRow);
+            }
+
+            const actLine = s.active_slug ? ("Active: " + s.active_slug + (s.stage ? " [" + s.stage + "]" : "")) : "Active: idle";
+            const doneN = Array.isArray(s.completed_slugs) ? s.completed_slugs.length : 0;
+            const pendN = Array.isArray(s.pending_slugs) ? s.pending_slugs.length : 0;
+            card.appendChild(el("div", "job-models", actLine + (doneN || pendN ? " · " + doneN + " done / " + pendN + " pending" : "")));
+            if (s.updated_utc) {
+              card.appendChild(el("div", "model-sub mono", "Heartbeat " + fmtEst(s.updated_utc)));
+            }
+            sGrid.appendChild(card);
+          }
+
+          if (sessions.length === 0) {
+            const empty = el("div", "empty-card");
+            empty.appendChild(el("strong", "", "No active Colab VMs"));
+            empty.appendChild(el("span", "", "3-lane hybrid scheduler ready (G4 / A100 / L4 · T4 <=8G FP32 · V100 BANNED)."));
+            sGrid.appendChild(empty);
+          }
+
+          // Always render Z420 local node card
+          const zCard = el("div", "job-card z420-card");
+          const zTop = el("div", "job-top");
+          zTop.appendChild(el("span", "job-id", z.node_label || "Z420 Dual P6000 (Local $0.00/hr)"));
+          zTop.appendChild(el("span", z.idle ? "badge badge-ok" : "badge badge-ro", z.idle ? "IDLE · READY" : "BUSY"));
+          zCard.appendChild(zTop);
+
+          const zIsas = el("div", "isa-row");
+          zIsas.appendChild(el("span", "isa-chip", z.arch || "sm_61"));
+          const cpuList = Array.isArray(z.cpu_isa) ? z.cpu_isa : ["AVX1", "F16C"];
+          for (let ci = 0; ci < cpuList.length; ci++) {
+            zIsas.appendChild(el("span", "isa-chip", cpuList[ci]));
+          }
+          zIsas.appendChild(el("span", "isa-chip isa-chip-ban", "V100 BANNED"));
+          zCard.appendChild(zIsas);
+
+          const zGpus = Array.isArray(z.gpus) ? z.gpus : [];
+          if (zGpus.length === 0) {
+            zCard.appendChild(el("div", "job-meta", "No local GPU telemetry reported."));
+          } else {
+            for (let g = 0; g < zGpus.length; g++) {
+              const gpu = zGpus[g];
+              const box = el("div", "gpu-mini");
+              const row = el("div", "gpu-mini-row");
+              row.appendChild(el("span", "", "GPU " + gpu.index + " · " + gpu.name));
+              row.appendChild(el("span", "", gpu.temp_c + "°C · " + gpu.util_pct + "%"));
+              box.appendChild(row);
+              const row2 = el("div", "gpu-mini-row");
+              row2.appendChild(el("span", "", "VRAM " + gpu.mem_used_mib + " / " + gpu.mem_total_mib + " MiB"));
+              box.appendChild(row2);
+              const bt = el("div", "bar-track");
+              const bf = el("div", "bar-fill " + (gpu.mem_used_mib >= 4096 ? "bar-warn" : "bar-ok"));
+              const pct = gpu.mem_total_mib ? Math.min(100, Math.round((gpu.mem_used_mib / gpu.mem_total_mib) * 100)) : 0;
+              bf.style.width = pct + "%";
+              bt.appendChild(bf);
+              box.appendChild(bt);
+              zCard.appendChild(box);
+            }
+          }
+          sGrid.appendChild(zCard);
+        }
+
+        // Transfer & Hybrid Scheduler Queue Table
+        const qBody = document.getElementById("colab-queue-tbody");
+        const qNote = document.getElementById("colab-queue-note");
+        if (qNote) {
+          const schedUpd = (c.scheduler && c.scheduler.updated_utc) ? (" · Sched " + fmtEst(c.scheduler.updated_utc)) : " · Preview from transfer queue";
+          qNote.textContent = queue.length + " models · " + (cs.queue_ready || 0) + " READY_FOR_COLAB" + schedUpd;
+        }
+        if (qBody) {
+          clearNode(qBody);
+          if (queue.length === 0) {
+            const tr = document.createElement("tr");
+            const td = el("td", "model-sub", "No items in Colab transfer queue.");
+            td.colSpan = 6;
+            tr.appendChild(td);
+            qBody.appendChild(tr);
+          } else {
+            for (let i = 0; i < queue.length; i++) {
+              const q = queue[i];
+              const tr = document.createElement("tr");
+
+              const tdM = document.createElement("td");
+              tdM.appendChild(el("div", "model-slug", q.slug || "—"));
+              const meta = [];
+              if (typeof q.params_b === "number") meta.push(q.params_b + "B");
+              if (q.mode) meta.push(q.mode);
+              if (q.requires_high_disk_gb) meta.push("high-disk");
+              tdM.appendChild(el("div", "model-sub mono", meta.join(" · ")));
+              tr.appendChild(tdM);
+
+              const tdLane = document.createElement("td");
+              const laneVal = q.assigned_lane || q.recommended_colab_gpu || "UNASSIGNED";
+              let lCls = "badge badge-dim";
+              const lu = (String(laneVal) + " " + String(q.assigned_tier || "")).toUpperCase();
+              if (lu.indexOf("Z420") >= 0) lCls = "badge badge-ok";
+              else if (lu.indexOf("G4") >= 0 || lu.indexOf("H100") >= 0) lCls = "badge badge-purple";
+              else if (lu.indexOf("A100") >= 0) lCls = "badge badge-ro";
+              else if (lu.indexOf("L4") >= 0) lCls = "badge badge-warn";
+              const cb = el("div", "cell-badges");
+              cb.appendChild(el("span", lCls, laneVal));
+              if (q.assigned_tier && String(q.assigned_tier) !== String(laneVal)) {
+                cb.appendChild(el("span", "badge badge-dim", q.assigned_tier));
+              }
+              tdLane.appendChild(cb);
+              tr.appendChild(tdLane);
+
+              const tdLock = document.createElement("td");
+              const vTerm = !!q.vertex_terminated;
+              tdLock.appendChild(el("span", vTerm ? "badge badge-ok" : "badge badge-bad", vTerm ? "LOCK: TERMINATED" : "LOCK: VERTEX ACTIVE"));
+              if (q.vertex_state) {
+                tdLock.appendChild(el("div", "model-sub mono", q.vertex_state.replace("JOB_STATE_", "")));
+              }
+              tr.appendChild(tdLock);
+
+              const tdSize = el("td", "mono", typeof q.bf16_gb === "number" ? q.bf16_gb.toFixed(1) + " G" : "—");
+              tr.appendChild(tdSize);
+
+              const tdQ = el("td", "mono", Array.isArray(q.target_quants) && q.target_quants.length ? q.target_quants.join(", ") : "—");
+              tr.appendChild(tdQ);
+
+              const tdSt = document.createElement("td");
+              const qSt = String(q.status || "UNKNOWN").toUpperCase();
+              let sCls = "badge badge-dim";
+              if (qSt === "READY_FOR_COLAB") sCls = "badge badge-ro";
+              else if (qSt === "COMPLETED" || qSt === "SUCCEEDED" || qSt === "DONE") sCls = "badge badge-ok";
+              else if (qSt.indexOf("WAIT") >= 0) sCls = "badge badge-warn";
+              else if (qSt.indexOf("FAIL") >= 0 || qSt.indexOf("BLOCK") >= 0) sCls = "badge badge-bad";
+              const stRow = el("div", "cell-badges");
+              stRow.appendChild(el("span", sCls, qSt.replace(/_/g, " ")));
+              if (typeof q.est_cu === "number") {
+                stRow.appendChild(el("span", "badge badge-dim", q.est_cu.toFixed(1) + " CU"));
+              }
+              tdSt.appendChild(stRow);
+              const doneSt = Array.isArray(q.completed_stages) ? q.completed_stages : [];
+              const pips = el("div", "stage-steps");
+              for (let p = 0; p < STAGE_ORDER.length; p++) {
+                const key = STAGE_ORDER[p];
+                const pip = el("div", "step-pip" + (doneSt.indexOf(key) >= 0 ? " step-done" : ""));
+                pip.title = key;
+                pips.appendChild(pip);
+              }
+              tdSt.appendChild(pips);
+              tr.appendChild(tdSt);
+
+              qBody.appendChild(tr);
+            }
+          }
+        }
+
+        // Data Center Toolchain Cache Table
+        const tBody = document.getElementById("colab-toolchain-tbody");
+        const tNote = document.getElementById("colab-toolchain-note");
+        if (tNote) {
+          tNote.textContent = toolchains.length + " cached bundle(s) in GCS _toolchains/";
+        }
+        if (tBody) {
+          clearNode(tBody);
+          if (toolchains.length === 0) {
+            const tr = document.createElement("tr");
+            const td = el("td", "model-sub", "No prebuilt datacenter toolchain bundles cached in GCS _toolchains/ yet.");
+            td.colSpan = 4;
+            tr.appendChild(td);
+            tBody.appendChild(tr);
+          } else {
+            for (let i = 0; i < toolchains.length; i++) {
+              const tc = toolchains[i];
+              const tr = document.createElement("tr");
+              const tdTag = el("td", "mono");
+              tdTag.appendChild(el("div", "model-slug", tc.tag || tc.name || "—"));
+              if (tc.name && tc.name !== tc.tag) {
+                tdTag.appendChild(el("div", "model-sub", tc.name));
+              }
+              tr.appendChild(tdTag);
+              tr.appendChild(el("td", "mono", tc.format || "—"));
+              tr.appendChild(el("td", "mono", typeof tc.size_mb === "number" ? tc.size_mb.toFixed(1) + " MB" : "—"));
+              tr.appendChild(el("td", "mono", tc.updated_utc ? (fmtUtc(tc.updated_utc) + " / " + fmtEst(tc.updated_utc)) : "—"));
+              tBody.appendChild(tr);
+            }
+          }
+        }
+      }
+
       function render(d, sourceLabel) {
         lastData = d;
         lastSource = sourceLabel;
@@ -668,6 +1235,7 @@
         renderWatchdogAlerts(d);
         renderJobs(d);
         renderModels(d);
+        renderColab(d);
         document.getElementById("err-banner").style.display = "none";
       }
 
@@ -721,6 +1289,7 @@
         }
       }
 
+      initTabs();
       poll();
       setInterval(poll, 30000);
       setInterval(updateCountdown, 1000);
