@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T23:10:49Z",
+  "generated_utc": "2026-12-21T23:38:01Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -2458,14 +2458,14 @@
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-21T23:09:32Z",
+    "updated_utc": "2026-12-21T23:36:48Z",
     "cu_source": "cli_live",
     "summary": {
-      "cu_balance": 4394.97,
-      "cu_rate_hr": 0.0,
+      "cu_balance": 4394.96,
+      "cu_rate_hr": 0.26,
       "cu_reserve_floor": 500.0,
-      "active_assignments": 0,
-      "active_sessions": 0,
+      "active_assignments": 1,
+      "active_sessions": 1,
       "max_sessions": 3,
       "queue_total": 20,
       "queue_ready": 0,
@@ -2481,15 +2481,22 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 0,
       "est_makespan_minutes": 0.0,
-      "projected_cu_after": 4394.97,
+      "projected_cu_after": 4394.96,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
-      "z420_vram_used_mib": 3645,
+      "z420_vram_used_mib": 3655,
       "z420_vram_total_mib": 49152,
       "z420_idle": true
     },
     "alerts": [],
     "sessions": [
+      {
+        "session_id": "pf-gcs-gdrive-backbone",
+        "tier": "",
+        "age": "",
+        "state": "ACTIVE",
+        "source": "cli"
+      },
       {
         "session_id": "colab-lane-gpu-1039",
         "tier": "L4",
@@ -3502,7 +3509,7 @@
           {
             "index": 0,
             "name": "Quadro P6000",
-            "used_gib": 2.86,
+            "used_gib": 2.87,
             "total_gib": 24.0,
             "util_pct": 0.0,
             "idle": true
@@ -3529,37 +3536,44 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 0,
       "est_makespan_minutes": 0.0,
-      "projected_cu_after": 4394.97,
+      "projected_cu_after": 4394.96,
       "alerts": [],
       "toolchain_cache_hits": 15,
-      "updated_utc": "2026-12-21T23:07:40Z"
+      "updated_utc": "2026-12-21T23:36:41Z"
     },
     "watchdog": {
       "schema": "pascal_factory.colab_watchdog_state.v1",
-      "status": "ACTION_TAKEN",
-      "checked_utc": "2026-12-21T23:09:40Z",
+      "status": "HEALTHY",
+      "checked_utc": "2026-12-21T23:37:23Z",
       "stale_min": 5.0,
       "cu_floor": 500.0,
-      "cu_balance": 4394.97,
-      "scheduler_active": false,
-      "scheduler_state_age_sec": 117.2,
-      "active_sessions": [],
-      "active_session_count": 0,
-      "actions_taken": [
+      "cu_balance": 4394.96,
+      "scheduler_active": true,
+      "scheduler_state_age_sec": 1.2,
+      "active_sessions": [
         {
-          "action": "RESTART_SCHEDULER",
-          "reason": "service_inactive",
-          "ok": true,
-          "dry_run": false
+          "session_id": "pf-gcs-gdrive-backbone",
+          "tier": "unknown",
+          "active_slug": "",
+          "stage": "no_heartbeat",
+          "hb_age_sec": null,
+          "idle_output_sec": 0.0,
+          "gpu_util_pct": 0.0,
+          "cpu_busy_pct": 0.0,
+          "vram_gb": 0.0,
+          "ram_gb": 0.0,
+          "cpu_cores": 0,
+          "disk_free_gib": 0.0,
+          "last_log_line": ""
         }
       ],
-      "alerts": [
-        "RESTART_SCHEDULER:service_inactive:ok=True"
-      ]
+      "active_session_count": 1,
+      "actions_taken": [],
+      "alerts": []
     },
     "local_agent": {
       "schema": "pascal_factory.colab_local_agent_state.v1",
-      "updated_utc": "2026-12-21T23:10:41Z",
+      "updated_utc": "2026-12-21T23:36:32Z",
       "status": "HEALTHY",
       "frontier_tokens_used": 0,
       "llm_model": "pf-colab-ops-minicpm5-2b-q8",
@@ -3571,16 +3585,18 @@
       "local_gpu0": {
         "ok": true,
         "name": "Quadro P6000",
-        "mem_used_mib": 2933,
-        "mem_free_mib": 21505,
+        "mem_used_mib": 2943,
+        "mem_free_mib": 21495,
         "gpu_util_pct": 0,
         "temp_c": 41
       },
       "scheduler_active": true,
       "scheduler_idle_clean": false,
-      "scheduler_state_age_s": 21,
-      "active_sessions": [],
-      "cu_balance": 4394.97,
+      "scheduler_state_age_s": 22,
+      "active_sessions": [
+        "pf-gcs-gdrive-backbone"
+      ],
+      "cu_balance": 4394.96,
       "cu_floor": 500.0,
       "bundle_status": "in_sync",
       "anomalies": [],
@@ -3724,21 +3740,21 @@
         "F16C"
       ],
       "idle": true,
-      "vram_used_mib": 3645,
+      "vram_used_mib": 3655,
       "vram_total_mib": 49152,
       "gpus": [
         {
           "index": 0,
           "name": "Quadro P6000",
-          "temp_c": 41,
-          "mem_used_mib": 2933,
+          "temp_c": 40,
+          "mem_used_mib": 2943,
           "mem_total_mib": 24576,
           "util_pct": 0
         },
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 43,
+          "temp_c": 41,
           "mem_used_mib": 712,
           "mem_total_mib": 24576,
           "util_pct": 0
@@ -3748,30 +3764,37 @@
   },
   "colab_watchdog": {
     "schema": "pascal_factory.colab_watchdog_state.v1",
-    "status": "ACTION_TAKEN",
-    "checked_utc": "2026-12-21T23:09:40Z",
+    "status": "HEALTHY",
+    "checked_utc": "2026-12-21T23:37:23Z",
     "stale_min": 5.0,
     "cu_floor": 500.0,
-    "cu_balance": 4394.97,
-    "scheduler_active": false,
-    "scheduler_state_age_sec": 117.2,
-    "active_sessions": [],
-    "active_session_count": 0,
-    "actions_taken": [
+    "cu_balance": 4394.96,
+    "scheduler_active": true,
+    "scheduler_state_age_sec": 1.2,
+    "active_sessions": [
       {
-        "action": "RESTART_SCHEDULER",
-        "reason": "service_inactive",
-        "ok": true,
-        "dry_run": false
+        "session_id": "pf-gcs-gdrive-backbone",
+        "tier": "unknown",
+        "active_slug": "",
+        "stage": "no_heartbeat",
+        "hb_age_sec": null,
+        "idle_output_sec": 0.0,
+        "gpu_util_pct": 0.0,
+        "cpu_busy_pct": 0.0,
+        "vram_gb": 0.0,
+        "ram_gb": 0.0,
+        "cpu_cores": 0,
+        "disk_free_gib": 0.0,
+        "last_log_line": ""
       }
     ],
-    "alerts": [
-      "RESTART_SCHEDULER:service_inactive:ok=True"
-    ]
+    "active_session_count": 1,
+    "actions_taken": [],
+    "alerts": []
   },
   "colab_local_agent": {
     "schema": "pascal_factory.colab_local_agent_state.v1",
-    "updated_utc": "2026-12-21T23:10:41Z",
+    "updated_utc": "2026-12-21T23:36:32Z",
     "status": "HEALTHY",
     "frontier_tokens_used": 0,
     "llm_model": "pf-colab-ops-minicpm5-2b-q8",
@@ -3783,16 +3806,18 @@
     "local_gpu0": {
       "ok": true,
       "name": "Quadro P6000",
-      "mem_used_mib": 2933,
-      "mem_free_mib": 21505,
+      "mem_used_mib": 2943,
+      "mem_free_mib": 21495,
       "gpu_util_pct": 0,
       "temp_c": 41
     },
     "scheduler_active": true,
     "scheduler_idle_clean": false,
-    "scheduler_state_age_s": 21,
-    "active_sessions": [],
-    "cu_balance": 4394.97,
+    "scheduler_state_age_s": 22,
+    "active_sessions": [
+      "pf-gcs-gdrive-backbone"
+    ],
+    "cu_balance": 4394.96,
     "cu_floor": 500.0,
     "bundle_status": "in_sync",
     "anomalies": [],
