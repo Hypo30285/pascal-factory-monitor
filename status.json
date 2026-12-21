@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T05:46:46Z",
+  "generated_utc": "2026-12-21T05:53:23Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -28,34 +28,33 @@
     "QAT_FALLBACK: 16D smollm3-3b (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 13A ornith-1.5-35b-a3b (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 20A cellgemma-e4b (direct_imatrix_quant_fallback:OutOfMemoryError)",
-    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-439 heartbeat stale 25m",
-    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 58m",
-    "[COLAB] SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 59m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 16m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 57m",
-    "[COLAB] SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 69m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 69m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 66m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 60m"
+    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-439 heartbeat stale 31m",
+    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 64m",
+    "[COLAB] SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 66m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 64m",
+    "[COLAB] SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 76m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 76m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 73m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 67m"
   ],
   "summary": {
     "jobs_total": 20,
-    "jobs_running": 2,
-    "jobs_pending": 1,
+    "jobs_running": 3,
+    "jobs_pending": 0,
     "jobs_stalled_pending": 0,
     "jobs_succeeded": 11,
     "jobs_failed": 3,
     "jobs_cancelled": 3,
-    "active_gpus": 3,
+    "active_gpus": 4,
     "total_gpus": 21,
-    "active_vram_gb": 96.0,
+    "active_vram_gb": 112.0,
     "total_vram_gb": 552.0,
     "models_total": 37,
     "models_completed": 21,
     "models_in_progress": 7,
     "models_qat_fallback": 17,
-    "live_rate_usd_hr": 5.37,
-    "est_spend_usd": 55.9
+    "live_rate_usd_hr": 6.42,
+    "est_spend_usd": 56.7
   },
   "jobs": [
     {
@@ -200,8 +199,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.41,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3986.9,
-      "est_cost_usd": 4.88,
+      "elapsed_s": 4383.6,
+      "est_cost_usd": 5.37,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -218,8 +217,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2845.9,
-      "est_cost_usd": 0.76,
+      "elapsed_s": 3242.6,
+      "est_cost_usd": 0.86,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -419,7 +418,7 @@
     },
     {
       "job_id": "job-21",
-      "short_id": "849600",
+      "short_id": "346560",
       "region": "europe-west2",
       "machine_type": "n1-highmem-32",
       "accelerator_type": "NVIDIA_TESLA_T4",
@@ -427,9 +426,9 @@
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
-      "state": "JOB_STATE_PENDING",
-      "elapsed_s": 487.6,
-      "est_cost_usd": 0.0,
+      "state": "JOB_STATE_RUNNING",
+      "elapsed_s": 714.6,
+      "est_cost_usd": 0.21,
       "model_slugs": [
         "mistral-5-nano-95b-a7b-uncensored"
       ],
@@ -879,11 +878,12 @@
         "Q4_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "imatrix",
+      "current_stage": "quantize",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
+        "imatrix",
         "train"
       ],
       "train_note": "requant_only_skip_lora",
@@ -1683,9 +1683,13 @@
         "Q4_K"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "download",
-      "completed_stages": [],
-      "train_note": "",
+      "current_stage": "imatrix",
+      "completed_stages": [
+        "c0_oracle",
+        "dequant",
+        "download"
+      ],
+      "train_note": "streaming_large_moe_imatrix_quant",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Mistral-5-Nano-95B-A7B-Uncensored-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PRIVATE_AMBER",
@@ -1693,10 +1697,10 @@
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-21T05:46:26Z",
+    "updated_utc": "2026-12-21T05:53:02Z",
     "cu_source": "cli_live",
     "summary": {
-      "cu_balance": 4414.19,
+      "cu_balance": 4413.93,
       "cu_rate_hr": 2.99,
       "cu_reserve_floor": 500.0,
       "active_assignments": 2,
@@ -1716,23 +1720,22 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 2,
       "est_makespan_minutes": 63.7,
-      "projected_cu_after": 4414.13,
+      "projected_cu_after": 4413.87,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
-      "z420_vram_used_mib": 740,
+      "z420_vram_used_mib": 771,
       "z420_vram_total_mib": 49152,
       "z420_idle": true
     },
     "alerts": [
-      "SESSION_STALL: session colab-lane-cpu-q1-439 heartbeat stale 25m",
-      "SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 58m",
-      "SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 59m",
-      "SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 16m",
-      "SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 57m",
-      "SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 69m",
-      "SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 69m",
-      "SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 66m",
-      "SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 60m"
+      "SESSION_STALL: session colab-lane-cpu-q1-439 heartbeat stale 31m",
+      "SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 64m",
+      "SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 66m",
+      "SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 64m",
+      "SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 76m",
+      "SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 76m",
+      "SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 73m",
+      "SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 67m"
     ],
     "sessions": [
       {
@@ -1860,11 +1863,10 @@
         "disk_free_gib": 229.8,
         "toolchain_tag": "pf_dc_sm89_avx512vnni_v6",
         "toolchain_cache_hit": true,
-        "active_slug": "qwen3.5-27b",
+        "active_slug": "qwen3.8-27b",
         "stage": "starting_worker",
         "completed_slugs": [],
         "pending_slugs": [
-          "qwen3.8-27b",
           "inkling-2-mini",
           "gpt-oss-20b",
           "phi-4-reasoning-14b",
@@ -1881,7 +1883,7 @@
           "qwen3.5-0.8b"
         ],
         "state": "RUNNING",
-        "updated_utc": "2026-12-21T05:29:30Z",
+        "updated_utc": "2026-12-21T05:49:43Z",
         "source": "gcs"
       },
       {
@@ -2571,9 +2573,9 @@
           {
             "index": 1,
             "name": "Quadro P6000",
-            "used_gib": 0.83,
+            "used_gib": 0.7,
             "total_gib": 24.0,
-            "util_pct": 4.0,
+            "util_pct": 0.0,
             "idle": true
           }
         ],
@@ -2592,10 +2594,10 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 2,
       "est_makespan_minutes": 63.7,
-      "projected_cu_after": 4414.13,
+      "projected_cu_after": 4413.87,
       "alerts": [],
       "toolchain_cache_hits": 2,
-      "updated_utc": "2026-12-21T05:46:28Z"
+      "updated_utc": "2026-12-21T05:52:18Z"
     },
     "toolchains": [
       {
@@ -2621,13 +2623,13 @@
         "F16C"
       ],
       "idle": true,
-      "vram_used_mib": 740,
+      "vram_used_mib": 771,
       "vram_total_mib": 49152,
       "gpus": [
         {
           "index": 0,
           "name": "Quadro P6000",
-          "temp_c": 39,
+          "temp_c": 37,
           "mem_used_mib": 7,
           "mem_total_mib": 24576,
           "util_pct": 0
@@ -2635,10 +2637,10 @@
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 47,
-          "mem_used_mib": 733,
+          "temp_c": 51,
+          "mem_used_mib": 764,
           "mem_total_mib": 24576,
-          "util_pct": 2
+          "util_pct": 0
         }
       ]
     }

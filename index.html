@@ -462,6 +462,18 @@
       justify-content: center;
       gap: 4px;
     }
+    .job-card-prev {
+      opacity: 0.88;
+      background: #0c131e;
+    }
+    .prev-jobs-scroll {
+      max-height: 380px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #0a1019;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
     .cell-badges {
       display: flex;
       flex-wrap: wrap;
@@ -505,10 +517,10 @@
       <section class="kpi-grid" id="kpi-grid" aria-label="Campaign Summary"></section>
 
       <div class="section-head">
-        <h2>Cloud Compute Jobs</h2>
+        <h2>Active Cloud Compute Jobs</h2>
         <span class="section-note" id="jobs-note">Waiting for telemetry…</span>
       </div>
-      <section class="jobs-grid" id="jobs-grid" aria-label="Vertex AI Jobs"></section>
+      <section class="jobs-grid" id="jobs-grid" aria-label="Active Vertex AI Jobs"></section>
 
       <div class="section-head">
         <h2>Model Adaptation Pipeline</h2>
@@ -528,6 +540,14 @@
           </thead>
           <tbody id="models-tbody"></tbody>
         </table>
+      </div>
+
+      <div class="section-head" id="prev-jobs-head">
+        <h2>Previous Cloud Compute Jobs</h2>
+        <span class="section-note" id="prev-jobs-note">Waiting for telemetry…</span>
+      </div>
+      <div class="prev-jobs-scroll" id="prev-jobs-scroll">
+        <section class="jobs-grid" id="prev-jobs-grid" aria-label="Previous Vertex AI Jobs"></section>
       </div>
     </div>
 
@@ -793,28 +813,76 @@
         updateCountdown();
       }
 
+      function isActiveJobState(st) {
+        const s = String(st || "").toUpperCase();
+        return s.indexOf("RUNNING") >= 0 || s.indexOf("PENDING") >= 0 || s.indexOf("QUEUED") >= 0 || s.indexOf("UPDATING") >= 0;
+      }
+
+      function buildJobCard(j, isPrev) {
+        const card = el("div", isPrev ? "job-card job-card-prev" : "job-card");
+        const top = el("div", "job-top");
+        top.appendChild(el("span", "job-id", j.job_id + (j.short_id ? " (#" + j.short_id + ")" : "")));
+        top.appendChild(el("span", stateBadgeClass(j.state), String(j.state || "UNKNOWN").replace("JOB_STATE_", "")));
+        card.appendChild(top);
+
+        card.appendChild(el("div", "job-meta", j.region + " · " + j.machine_type + " (" + j.accelerator_count + "× " + (j.gpu_short || "A100") + " " + j.total_vram_gb + " GB)"));
+        card.appendChild(el("div", "job-meta", "Elapsed " + fmtDuration(j.elapsed_s || 0) + " · Rate $" + Number(j.spot_rate_usd_hr || 0).toFixed(2) + "/hr · Est $" + Number(j.est_cost_usd || 0).toFixed(2)));
+        if (j.error_summary) {
+          card.appendChild(el("div", "note-line", "Error: " + j.error_summary));
+        }
+        card.appendChild(el("div", "job-models", "Models: " + (j.model_slugs || []).join(" → ")));
+        return card;
+      }
+
       function renderJobs(d) {
         const grid = document.getElementById("jobs-grid");
+        const prevGrid = document.getElementById("prev-jobs-grid");
+        const prevHead = document.getElementById("prev-jobs-head");
+        const prevScroll = document.getElementById("prev-jobs-scroll");
         clearNode(grid);
+        clearNode(prevGrid);
+
         const jobs = d.jobs || [];
-        document.getElementById("jobs-note").textContent =
-          jobs.length + " Spot Vertex AI jobs · Campaign " + (d.campaign_id || "—");
-
+        const activeJobs = [];
+        const prevJobs = [];
         for (let i = 0; i < jobs.length; i++) {
-          const j = jobs[i];
-          const card = el("div", "job-card");
-          const top = el("div", "job-top");
-          top.appendChild(el("span", "job-id", j.job_id + (j.short_id ? " (#" + j.short_id + ")" : "")));
-          top.appendChild(el("span", stateBadgeClass(j.state), String(j.state || "UNKNOWN").replace("JOB_STATE_", "")));
-          card.appendChild(top);
-
-          card.appendChild(el("div", "job-meta", j.region + " · " + j.machine_type + " (" + j.accelerator_count + "× " + (j.gpu_short || "A100") + " " + j.total_vram_gb + " GB)"));
-          card.appendChild(el("div", "job-meta", "Elapsed " + fmtDuration(j.elapsed_s || 0) + " · Rate $" + Number(j.spot_rate_usd_hr || 0).toFixed(2) + "/hr · Est $" + Number(j.est_cost_usd || 0).toFixed(2)));
-          if (j.error_summary) {
-            card.appendChild(el("div", "note-line", "Error: " + j.error_summary));
+          if (isActiveJobState(jobs[i].state)) {
+            activeJobs.push(jobs[i]);
+          } else {
+            prevJobs.push(jobs[i]);
           }
-          card.appendChild(el("div", "job-models", "Models: " + (j.model_slugs || []).join(" → ")));
-          grid.appendChild(card);
+        }
+        activeJobs.sort(function (a, b) {
+          const ar = String(a.state || "").toUpperCase().indexOf("RUNNING") >= 0 ? 0 : 1;
+          const br = String(b.state || "").toUpperCase().indexOf("RUNNING") >= 0 ? 0 : 1;
+          return ar - br;
+        });
+
+        document.getElementById("jobs-note").textContent =
+          activeJobs.length + " active · " + prevJobs.length + " previous · Campaign " + (d.campaign_id || "—");
+
+        if (activeJobs.length === 0) {
+          const empty = el("div", "empty-card");
+          empty.appendChild(el("div", "job-id", "No active Vertex AI compute jobs"));
+          empty.appendChild(el("div", "job-meta", "All scheduled cloud compute jobs have ended; scroll down for previous jobs."));
+          grid.appendChild(empty);
+        } else {
+          for (let i = 0; i < activeJobs.length; i++) {
+            grid.appendChild(buildJobCard(activeJobs[i], false));
+          }
+        }
+
+        if (prevJobs.length === 0) {
+          if (prevHead) prevHead.style.display = "none";
+          if (prevScroll) prevScroll.style.display = "none";
+        } else {
+          if (prevHead) prevHead.style.display = "";
+          if (prevScroll) prevScroll.style.display = "";
+          const prevNote = document.getElementById("prev-jobs-note");
+          if (prevNote) prevNote.textContent = prevJobs.length + " ended / historical jobs (scroll)";
+          for (let i = 0; i < prevJobs.length; i++) {
+            prevGrid.appendChild(buildJobCard(prevJobs[i], true));
+          }
         }
       }
 
