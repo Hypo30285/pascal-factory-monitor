@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T04:48:18Z",
+  "generated_utc": "2026-12-21T05:02:57Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -11,7 +11,6 @@
   "auto_publish_mode": "ON \u00b7 Z420 AUDIT + LICENSE GATED -> Beer-Gut-Boomer",
   "pipeline_order": "Highest-Precision BF16/F32 -> QAT-LoRA (merged to BF16) -> BF16/F32-Only imatrix (64 chunks) -> Single-Pass Pascal Best-Practice Quant -> Z420 Audit -> GDrive + HF Publish",
   "watchdog_alerts": [
-    "QAT_FALLBACK: 1 nemotron-3.5-lightning-30b-a3b (direct_imatrix_quant_fallback:RuntimeError)",
     "QAT_FALLBACK: 2 qwen3.6-35b-a3b (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 3A gemma-4-26b-a4b-it (direct_imatrix_quant_fallback:ValueError)",
     "QAT_FALLBACK: 5 flint-40b-a2.5b (direct_imatrix_quant_fallback:ValueError)",
@@ -28,27 +27,32 @@
     "QAT_FALLBACK: 18B deepseek-r1-distill-qwen-7b (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 16D smollm3-3b (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 13A ornith-1.5-35b-a3b (direct_imatrix_quant_fallback:OutOfMemoryError)",
-    "QAT_FALLBACK: 14A nemotron-3.5-bolt-e4b (direct_imatrix_quant_fallback:OutOfMemoryError)",
-    "QAT_FALLBACK: 20A cellgemma-e4b (direct_imatrix_quant_fallback:OutOfMemoryError)"
+    "QAT_FALLBACK: 14A nemotron-3.5-bolt-e4b (direct_imatrix_quant_fallback:ModuleNotFoundError)",
+    "QAT_FALLBACK: 20A cellgemma-e4b (direct_imatrix_quant_fallback:OutOfMemoryError)",
+    "[COLAB] SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 16m",
+    "[COLAB] SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 26m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 25m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 22m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 16m"
   ],
   "summary": {
     "jobs_total": 20,
-    "jobs_running": 2,
-    "jobs_pending": 1,
+    "jobs_running": 3,
+    "jobs_pending": 0,
     "jobs_stalled_pending": 0,
     "jobs_succeeded": 11,
     "jobs_failed": 3,
     "jobs_cancelled": 3,
-    "active_gpus": 3,
+    "active_gpus": 4,
     "total_gpus": 21,
-    "active_vram_gb": 96.0,
+    "active_vram_gb": 136.0,
     "total_vram_gb": 576.0,
     "models_total": 37,
     "models_completed": 20,
-    "models_in_progress": 7,
-    "models_qat_fallback": 19,
-    "live_rate_usd_hr": 5.37,
-    "est_spend_usd": 51.58
+    "models_in_progress": 8,
+    "models_qat_fallback": 18,
+    "live_rate_usd_hr": 7.58,
+    "est_spend_usd": 52.27
   },
   "jobs": [
     {
@@ -193,8 +197,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.41,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 478.7,
-      "est_cost_usd": 0.59,
+      "elapsed_s": 1357.8,
+      "est_cost_usd": 1.66,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -202,7 +206,7 @@
     },
     {
       "job_id": "job-10",
-      "short_id": "261760",
+      "short_id": "687808",
       "region": "us-east1",
       "machine_type": "n1-highmem-32",
       "accelerator_type": "NVIDIA_TESLA_T4",
@@ -211,8 +215,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3688.7,
-      "est_cost_usd": 0.98,
+      "elapsed_s": 216.8,
+      "est_cost_usd": 0.06,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -412,7 +416,7 @@
     },
     {
       "job_id": "job-21",
-      "short_id": "627904",
+      "short_id": "574400",
       "region": "us-central1",
       "machine_type": "a2-highgpu-1g",
       "accelerator_type": "NVIDIA_TESLA_A100",
@@ -420,9 +424,9 @@
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
-      "state": "JOB_STATE_PENDING",
-      "elapsed_s": 615.9,
-      "est_cost_usd": 0.0,
+      "state": "JOB_STATE_RUNNING",
+      "elapsed_s": 868.8,
+      "est_cost_usd": 0.53,
       "model_slugs": [
         "mistral-5-nano-95b-a7b-uncensored"
       ],
@@ -445,14 +449,12 @@
         "Q8_0"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "imatrix",
+      "current_stage": "dequant",
       "completed_stages": [
         "c0_oracle",
-        "dequant",
-        "download",
-        "train"
+        "download"
       ],
-      "train_note": "direct_imatrix_quant_fallback:RuntimeError",
+      "train_note": "streaming_large_moe_imatrix_quant",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Lightning-30B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -749,8 +751,10 @@
         "Q4_K"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "download",
-      "completed_stages": [],
+      "current_stage": "imatrix",
+      "completed_stages": [
+        "download"
+      ],
       "train_note": "streaming_large_moe_imatrix_quant",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Super-VL-120B-A12B-Pascal-sm61-GGUF",
@@ -771,9 +775,8 @@
         "Q4_K"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "quantize",
+      "current_stage": "download",
       "completed_stages": [
-        "download",
         "imatrix"
       ],
       "train_note": "streaming_large_moe_imatrix_quant",
@@ -1022,7 +1025,7 @@
         }
       ],
       "target_hf_repo": "Beer-Gut-Boomer/MiniCPM5-2B-Pascal-sm61-GGUF",
-      "publish_state": "ARMED_PUBLIC_GREEN",
+      "publish_state": "BLOCKED_PARITY_SCRUB",
       "gdrive_backed_up": false
     },
     {
@@ -1483,15 +1486,14 @@
         "Q8_0"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "quantize",
+      "current_stage": "imatrix",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
-        "imatrix",
         "train"
       ],
-      "train_note": "direct_imatrix_quant_fallback:OutOfMemoryError",
+      "train_note": "direct_imatrix_quant_fallback:ModuleNotFoundError",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Bolt-E4B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -1660,9 +1662,13 @@
         "Q4_K"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "queued",
-      "completed_stages": [],
-      "train_note": "",
+      "current_stage": "train",
+      "completed_stages": [
+        "c0_oracle",
+        "dequant",
+        "download"
+      ],
+      "train_note": "streaming_large_moe_imatrix_quant",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Mistral-5-Nano-95B-A7B-Uncensored-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PRIVATE_AMBER",
@@ -1670,14 +1676,14 @@
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-21T04:48:02Z",
+    "updated_utc": "2026-12-21T05:02:37Z",
     "cu_source": "cli_live",
     "summary": {
-      "cu_balance": 4416.81,
-      "cu_rate_hr": 0.26,
+      "cu_balance": 4416.31,
+      "cu_rate_hr": 2.99,
       "cu_reserve_floor": 500.0,
-      "active_assignments": 1,
-      "active_sessions": 6,
+      "active_assignments": 2,
+      "active_sessions": 9,
       "max_sessions": 3,
       "queue_total": 20,
       "queue_ready": 20,
@@ -1686,18 +1692,49 @@
       "queue_updated_utc": "2026-12-21T04:42:33Z",
       "toolchain_count": 2,
       "toolchain_cache_hits": 2,
-      "est_total_cu": 30.37,
+      "est_total_cu": 0.0,
       "est_z420_saved_cu": 3.31,
-      "est_makespan_minutes": 666.2,
-      "projected_cu_after": 4386.44,
+      "est_makespan_minutes": 63.7,
+      "projected_cu_after": 4416.31,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
-      "z420_vram_used_mib": 787,
+      "z420_vram_used_mib": 745,
       "z420_vram_total_mib": 49152,
       "z420_idle": true
     },
-    "alerts": [],
+    "alerts": [
+      "SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 16m",
+      "SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 26m",
+      "SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 25m",
+      "SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 22m",
+      "SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 16m"
+    ],
     "sessions": [
+      {
+        "session_id": "colab-lane-cpu-q1-8463",
+        "tier": "CPU_HIGHMEM",
+        "gpu_name": "CPU",
+        "gpu_arch": "cpu",
+        "vram_gb": 0.0,
+        "cpu_tag": "avx2",
+        "isa_detected": [
+          "AVX2",
+          "FMA",
+          "F16C",
+          "BMI2"
+        ],
+        "ram_gb": 51.0,
+        "disk_free_gib": 225.7,
+        "toolchain_tag": "pf_dc_cpu_avx2_v6",
+        "toolchain_cache_hit": true,
+        "active_slug": "nemotron-3.5-bolt-e4b",
+        "stage": "starting_worker",
+        "completed_slugs": [],
+        "pending_slugs": [],
+        "state": "RUNNING",
+        "updated_utc": "2026-12-21T04:48:07Z",
+        "source": "gcs"
+      },
       {
         "session_id": "colab-lane-fast-7476",
         "tier": "L4",
@@ -1727,6 +1764,51 @@
         ],
         "state": "RUNNING",
         "updated_utc": "2026-12-21T04:46:35Z",
+        "source": "gcs"
+      },
+      {
+        "session_id": "colab-lane-gpu-8463",
+        "tier": "L4",
+        "gpu_name": "NVIDIA L4",
+        "gpu_arch": "sm_89",
+        "vram_gb": 22.5,
+        "cpu_tag": "avx512vnni",
+        "isa_detected": [
+          "AVX2",
+          "FMA",
+          "F16C",
+          "BMI2",
+          "AVX-512",
+          "AVX-512_VNNI"
+        ],
+        "ram_gb": 53.0,
+        "disk_free_gib": 235.1,
+        "toolchain_tag": "pf_dc_sm89_avx512vnni_v6",
+        "toolchain_cache_hit": true,
+        "active_slug": "nemotron-3.5-lightning-30b-a3b",
+        "stage": "starting_worker",
+        "completed_slugs": [],
+        "pending_slugs": [
+          "gemma-4-31b-it",
+          "qwen3.5-27b",
+          "qwen3.8-27b",
+          "inkling-2-mini",
+          "gpt-oss-20b",
+          "phi-4-reasoning-14b",
+          "gemma-4-12b-it",
+          "ornith-1.5-9b",
+          "nemotron-3.5-decision-8b",
+          "gemma-4-e4b-base",
+          "cellgemma-e4b",
+          "gemma-4-e2b-base",
+          "gemma-4-e2b-it",
+          "nemotron-3.5-bolt-e2b",
+          "phi-4-mini-reasoning-4b",
+          "qwen3.5-2b",
+          "qwen3.5-0.8b"
+        ],
+        "state": "RUNNING",
+        "updated_utc": "2026-12-21T04:48:41Z",
         "source": "gcs"
       },
       {
@@ -1850,6 +1932,13 @@
         "source": "gcs"
       },
       {
+        "session_id": "[colab-lane-gpu-8463] gpu-l4-s-ut-ass1a1-1ygpt8qufr33o",
+        "tier": "Hardware: L4",
+        "age": "Shape: Standard",
+        "state": "VARIANT: GPU",
+        "source": "cli"
+      },
+      {
         "session_id": "[colab-lane-cpu-q1-8463] m-hm-use4b0-17eipyylb6wqx",
         "tier": "Hardware: CPU",
         "age": "Shape: High-RAM",
@@ -1873,10 +1962,7 @@
           "Q4_1",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 3.68
+        "mode": "adapt_model"
       },
       {
         "slug": "phi-4-reasoning-14b",
@@ -1892,10 +1978,7 @@
           "Q4_K",
           "Q6_K"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 1.7
+        "mode": "adapt_model"
       },
       {
         "slug": "phi-4-mini-reasoning-4b",
@@ -1912,10 +1995,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.72
+        "mode": "adapt_model"
       },
       {
         "slug": "qwen3.5-0.8b",
@@ -1932,10 +2012,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "imatrix_quant_only",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.69
+        "mode": "imatrix_quant_only"
       },
       {
         "slug": "qwen3.5-2b",
@@ -1952,10 +2029,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "imatrix_quant_only",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.69
+        "mode": "imatrix_quant_only"
       },
       {
         "slug": "gemma-4-e2b-it",
@@ -1972,10 +2046,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "imatrix_quant_only",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.78
+        "mode": "imatrix_quant_only"
       },
       {
         "slug": "gemma-4-12b-it",
@@ -1991,10 +2062,7 @@
           "Q4_K",
           "Q6_K"
         ],
-        "mode": "imatrix_quant_only",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 1.39
+        "mode": "imatrix_quant_only"
       },
       {
         "slug": "qwen3.8-27b",
@@ -2010,10 +2078,7 @@
           "Q4_K",
           "Q6_K"
         ],
-        "mode": "imatrix_quant_only",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 3.13
+        "mode": "imatrix_quant_only"
       },
       {
         "slug": "gemma-4-31b-it",
@@ -2029,10 +2094,7 @@
           "Q4_K",
           "Q6_K"
         ],
-        "mode": "imatrix_quant_only",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 3.59
+        "mode": "imatrix_quant_only"
       },
       {
         "slug": "cellgemma-e4b",
@@ -2054,10 +2116,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.98
+        "mode": "adapt_model"
       },
       {
         "slug": "gemma-4-e4b-base",
@@ -2074,10 +2133,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 1.12
+        "mode": "adapt_model"
       },
       {
         "slug": "gemma-4-e2b-base",
@@ -2094,10 +2150,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.78
+        "mode": "adapt_model"
       },
       {
         "slug": "qwen4-35b-a3b",
@@ -2138,10 +2191,7 @@
         "target_quants": [
           "Q4_K"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 2.11
+        "mode": "adapt_model"
       },
       {
         "slug": "ornith-1.5-9b",
@@ -2158,10 +2208,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 1.35
+        "mode": "adapt_model"
       },
       {
         "slug": "nemotron-3.5-bolt-e4b",
@@ -2184,10 +2231,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-cpu-q1",
-        "assigned_tier": "CPU",
-        "est_cu": 0.06
+        "mode": "adapt_model"
       },
       {
         "slug": "nemotron-3.5-bolt-e2b",
@@ -2204,10 +2248,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 0.78
+        "mode": "adapt_model"
       },
       {
         "slug": "nemotron-3.5-decision-8b",
@@ -2224,10 +2265,7 @@
           "Q6_K",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 1.19
+        "mode": "adapt_model"
       },
       {
         "slug": "nemotron-3.5-lightning-30b-a3b",
@@ -2248,10 +2286,7 @@
           "Q4_1",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 3.2
+        "mode": "adapt_model"
       },
       {
         "slug": "gpt-oss-20b",
@@ -2267,10 +2302,7 @@
           "Q4_1",
           "Q8_0"
         ],
-        "mode": "adapt_model",
-        "assigned_lane": "colab-lane-gpu",
-        "assigned_tier": "L4",
-        "est_cu": 2.43
+        "mode": "adapt_model"
       }
     ],
     "scheduler": {
@@ -2287,7 +2319,11 @@
           ],
           "primary_tier": "L4",
           "no_cpu_fallback": true,
-          "slugs": [
+          "slugs": [],
+          "est_wall_minutes": 0.0,
+          "est_cu": 0.0,
+          "status": "RUNNING",
+          "active_slugs": [
             "nemotron-3.5-lightning-30b-a3b",
             "gemma-4-31b-it",
             "qwen3.5-27b",
@@ -2306,10 +2342,7 @@
             "phi-4-mini-reasoning-4b",
             "qwen3.5-2b",
             "qwen3.5-0.8b"
-          ],
-          "est_wall_minutes": 666.2,
-          "est_cu": 30.31,
-          "status": "PLANNED"
+          ]
         },
         {
           "lane_id": "colab-lane-cpu-q1",
@@ -2319,12 +2352,13 @@
           ],
           "primary_tier": "CPU",
           "no_cpu_fallback": false,
-          "slugs": [
+          "slugs": [],
+          "est_wall_minutes": 0.0,
+          "est_cu": 0.0,
+          "status": "RUNNING",
+          "active_slugs": [
             "nemotron-3.5-bolt-e4b"
-          ],
-          "est_wall_minutes": 13.3,
-          "est_cu": 0.06,
-          "status": "PLANNED"
+          ]
         },
         {
           "lane_id": "colab-lane-cpu-q2",
@@ -2363,435 +2397,6 @@
           "est_wall_minutes": 63.7,
           "est_cu": 0.0,
           "status": "QUEUED"
-        },
-        {
-          "slug": "nemotron-3.5-lightning-30b-a3b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 63.2,
-          "params_b": 31.58,
-          "target_quants": [
-            "Q4_1",
-            "Q8_0"
-          ],
-          "completed_stages": [
-            "c0_oracle",
-            "dequant",
-            "download",
-            "train"
-          ],
-          "vertex_terminated": true,
-          "est_wall_minutes": 70.4,
-          "est_cu": 3.2,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "gemma-4-31b-it",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 62.0,
-          "params_b": 31.0,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 79.0,
-          "est_cu": 3.59,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "qwen3.5-27b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 54.0,
-          "params_b": 27.0,
-          "target_quants": [
-            "Q4_K"
-          ],
-          "completed_stages": [
-            "c0_oracle",
-            "dequant",
-            "download"
-          ],
-          "vertex_terminated": true,
-          "est_wall_minutes": 46.3,
-          "est_cu": 2.11,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "qwen3.8-27b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 54.0,
-          "params_b": 27.0,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 68.8,
-          "est_cu": 3.13,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "inkling-2-mini",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 52.8,
-          "params_b": 26.39,
-          "target_quants": [
-            "Q4_K",
-            "Q4_1",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 80.9,
-          "est_cu": 3.68,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "gpt-oss-20b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 41.8,
-          "params_b": 20.91,
-          "target_quants": [
-            "Q4_1",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 53.3,
-          "est_cu": 2.43,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "phi-4-reasoning-14b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 29.3,
-          "params_b": 14.66,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 37.3,
-          "est_cu": 1.7,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "gemma-4-12b-it",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 24.0,
-          "params_b": 12.0,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 30.6,
-          "est_cu": 1.39,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "ornith-1.5-9b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 19.3,
-          "params_b": 9.65,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 29.6,
-          "est_cu": 1.35,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "nemotron-3.5-decision-8b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 17.0,
-          "params_b": 8.49,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 26.2,
-          "est_cu": 1.19,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "gemma-4-e4b-base",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 16.0,
-          "params_b": 8.0,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 24.7,
-          "est_cu": 1.12,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "cellgemma-e4b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 15.5,
-          "params_b": 7.73,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [
-            "c0_oracle",
-            "dequant",
-            "download",
-            "train"
-          ],
-          "vertex_terminated": true,
-          "est_wall_minutes": 21.5,
-          "est_cu": 0.98,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "nemotron-3.5-bolt-e4b",
-          "lane_id": "colab-lane-cpu-q1",
-          "tier": "CPU",
-          "tier_chain": [
-            "CPU"
-          ],
-          "mode": "cpu_quantize_colab",
-          "bf16_gb": 16.0,
-          "params_b": 8.0,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [
-            "c0_oracle",
-            "dequant",
-            "download",
-            "imatrix",
-            "train"
-          ],
-          "vertex_terminated": true,
-          "est_wall_minutes": 13.3,
-          "est_cu": 0.06,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "gemma-4-e2b-base",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 10.2,
-          "params_b": 5.12,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 17.2,
-          "est_cu": 0.78,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "gemma-4-e2b-it",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 10.2,
-          "params_b": 5.12,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 17.2,
-          "est_cu": 0.78,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "nemotron-3.5-bolt-e2b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 10.2,
-          "params_b": 5.12,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 17.2,
-          "est_cu": 0.78,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "phi-4-mini-reasoning-4b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 7.7,
-          "params_b": 3.84,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 15.8,
-          "est_cu": 0.72,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "qwen3.5-2b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 4.0,
-          "params_b": 2.0,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 15.1,
-          "est_cu": 0.69,
-          "status": "QUEUED"
-        },
-        {
-          "slug": "qwen3.5-0.8b",
-          "lane_id": "colab-lane-gpu",
-          "tier": "L4",
-          "tier_chain": [
-            "L4",
-            "A100"
-          ],
-          "mode": "gpu_worker",
-          "bf16_gb": 1.6,
-          "params_b": 0.8,
-          "target_quants": [
-            "Q4_K",
-            "Q6_K",
-            "Q8_0"
-          ],
-          "completed_stages": [],
-          "vertex_terminated": true,
-          "est_wall_minutes": 15.1,
-          "est_cu": 0.69,
-          "status": "QUEUED"
         }
       ],
       "z420_lane": {
@@ -2811,9 +2416,9 @@
           {
             "index": 1,
             "name": "Quadro P6000",
-            "used_gib": 0.87,
+            "used_gib": 0.74,
             "total_gib": 24.0,
-            "util_pct": 0.0,
+            "util_pct": 11.0,
             "idle": true
           }
         ],
@@ -2825,13 +2430,13 @@
         "est_saved_cu": 3.31,
         "status": "IDLE_ELIGIBLE"
       },
-      "est_total_cu": 30.37,
+      "est_total_cu": 0.0,
       "est_z420_saved_cu": 3.31,
-      "est_makespan_minutes": 666.2,
-      "projected_cu_after": 4386.44,
+      "est_makespan_minutes": 63.7,
+      "projected_cu_after": 4416.31,
       "alerts": [],
       "toolchain_cache_hits": 2,
-      "updated_utc": "2026-12-21T04:47:43Z"
+      "updated_utc": "2026-12-21T05:02:31Z"
     },
     "toolchains": [
       {
@@ -2857,7 +2462,7 @@
         "F16C"
       ],
       "idle": true,
-      "vram_used_mib": 787,
+      "vram_used_mib": 745,
       "vram_total_mib": 49152,
       "gpus": [
         {
@@ -2871,10 +2476,10 @@
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 50,
-          "mem_used_mib": 780,
+          "temp_c": 49,
+          "mem_used_mib": 738,
           "mem_total_mib": 24576,
-          "util_pct": 1
+          "util_pct": 3
         }
       ]
     }
