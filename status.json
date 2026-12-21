@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T00:01:55Z",
+  "generated_utc": "2026-12-21T00:08:51Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
@@ -11,97 +11,98 @@
   "auto_publish_mode": "ON \u00b7 Z420 AUDIT + LICENSE GATED -> Beer-Gut-Boomer",
   "pipeline_order": "Full-Precision BF16/F32 -> QAT-LoRA -> Full-Precision imatrix (64 chunks) -> Single-Pass Pascal Quant -> Z420 Audit -> GDrive + HF Publish",
   "summary": {
-    "jobs_total": 10,
-    "jobs_running": 2,
+    "jobs_total": 11,
+    "jobs_running": 1,
     "jobs_pending": 6,
     "jobs_succeeded": 0,
-    "jobs_failed": 2,
-    "jobs_cancelled": 0,
-    "active_gpus": 3,
-    "total_gpus": 19,
-    "models_total": 15,
+    "jobs_failed": 1,
+    "jobs_cancelled": 1,
+    "active_gpus": 1,
+    "total_gpus": 12,
+    "models_total": 17,
     "models_completed": 0,
-    "models_in_progress": 4,
-    "live_rate_usd_hr": 6.81,
-    "est_spend_usd": 6.57
+    "models_in_progress": 0,
+    "live_rate_usd_hr": 0.96,
+    "est_spend_usd": 21.84
   },
   "jobs": [
     {
       "job_id": "job-01",
-      "short_id": "662464",
+      "short_id": "958080",
       "region": "us-central1",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 4.41,
-      "state": "JOB_STATE_FAILED",
-      "elapsed_s": 1236.0,
-      "est_cost_usd": 1.51,
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 26.4,
+      "est_cost_usd": 0.0,
       "model_slugs": [
-        "nemotron-3.5-lightning-30b-a3b"
-      ],
-      "error_summary": "The replica workerpool0-0 exited with a non-zero status of 1. Termination reason: Error. To find out more about why your job exited please c"
-    },
-    {
-      "job_id": "job-02",
-      "short_id": "200832",
-      "region": "us-central1",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 4.41,
-      "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1145.6,
-      "est_cost_usd": 1.4,
-      "model_slugs": [
-        "qwen3.6-35b-a3b"
+        "nemotron-3.5-lightning-30b-a3b",
+        "gpt-oss-20b"
       ],
       "error_summary": ""
     },
     {
-      "job_id": "job-03",
-      "short_id": "475072",
+      "job_id": "job-02",
+      "short_id": "117056",
       "region": "us-central1",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 4.41,
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 3442.3,
+      "elapsed_s": 24.8,
       "est_cost_usd": 0.0,
       "model_slugs": [
-        "gemma-4-26b-a4b-it",
+        "qwen3.6-35b-a3b",
         "qwen3.5-27b"
       ],
       "error_summary": ""
     },
     {
-      "job_id": "job-04",
-      "short_id": "818688",
+      "job_id": "job-03",
+      "short_id": "891520",
       "region": "us-central1",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 4.41,
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 3440.6,
+      "elapsed_s": 23.3,
       "est_cost_usd": 0.0,
       "model_slugs": [
-        "muse-glimmer-1.5-30b",
+        "gemma-4-26b-a4b-it",
+        "muse-glimmer-1.5-30b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-04",
+      "short_id": "549504",
+      "region": "us-west1",
+      "machine_type": "n1-highmem-8",
+      "accelerator_count": 1,
+      "total_vram_gb": 16.0,
+      "spot_rate_usd_hr": 0.99,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 21.5,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
         "foreman-0.8b-pf"
       ],
       "error_summary": ""
     },
     {
       "job_id": "job-05",
-      "short_id": "425344",
+      "short_id": "323008",
       "region": "europe-west4",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 3.64,
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 3229.2,
+      "elapsed_s": 19.2,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "flint-40b-a2.5b"
@@ -110,14 +111,14 @@
     },
     {
       "job_id": "job-06",
-      "short_id": "127744",
+      "short_id": "067712",
       "region": "europe-west4",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 3.64,
-      "state": "JOB_STATE_PENDING",
-      "elapsed_s": 3436.4,
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 1.82,
+      "state": "JOB_STATE_QUEUED",
+      "elapsed_s": 17.1,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "qwen3-32b",
@@ -129,35 +130,18 @@
       "job_id": "job-07",
       "short_id": "641216",
       "region": "europe-west4",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 3.64,
-      "state": "JOB_STATE_PENDING",
-      "elapsed_s": 3434.2,
-      "est_cost_usd": 0.0,
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 1.82,
+      "state": "JOB_STATE_CANCELLED",
+      "elapsed_s": 3800.7,
+      "est_cost_usd": 1.92,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
-        "gpt-oss-20b"
+        "glm-4.7-flash"
       ],
-      "error_summary": ""
-    },
-    {
-      "job_id": "job-08",
-      "short_id": "515648",
-      "region": "europe-west4",
-      "machine_type": "a2-highgpu-2g",
-      "accelerator_count": 2,
-      "total_vram_gb": 80.0,
-      "spot_rate_usd_hr": 3.64,
-      "state": "JOB_STATE_PENDING",
-      "elapsed_s": 3432.1,
-      "est_cost_usd": 0.0,
-      "model_slugs": [
-        "glm-4.7-flash",
-        "lfm2.5-24b-a2b"
-      ],
-      "error_summary": ""
+      "error_summary": "CANCELED"
     },
     {
       "job_id": "job-09",
@@ -178,16 +162,49 @@
     {
       "job_id": "job-10",
       "short_id": "843392",
+      "region": "us-east1",
+      "machine_type": "n1-highmem-32",
+      "accelerator_count": 1,
+      "total_vram_gb": 16.0,
+      "spot_rate_usd_hr": 0.96,
+      "state": "JOB_STATE_RUNNING",
+      "elapsed_s": 2697.5,
+      "est_cost_usd": 0.72,
+      "model_slugs": [
+        "qwen3.8-flash-next"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-11",
+      "short_id": "",
       "region": "asia-southeast1",
       "machine_type": "a2-highgpu-1g",
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
-      "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2281.6,
-      "est_cost_usd": 1.52,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
       "model_slugs": [
-        "qwen3.8-flash-next"
+        "minicpm5-15b-a2.5b",
+        "lfm2.5-24b-a2b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-12",
+      "short_id": "",
+      "region": "asia-east1",
+      "machine_type": "n1-highmem-8",
+      "accelerator_count": 1,
+      "total_vram_gb": 16.0,
+      "spot_rate_usd_hr": 1.09,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "minicpm5-2b"
       ],
       "error_summary": ""
     }
@@ -208,14 +225,9 @@
         "Q8_0"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "imatrix",
-      "completed_stages": [
-        "c0_oracle",
-        "dequant",
-        "download",
-        "train"
-      ],
-      "train_note": "direct_imatrix_quant_fallback:ModuleNotFoundError",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Lightning-30B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -236,14 +248,9 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "imatrix",
-      "completed_stages": [
-        "c0_oracle",
-        "dequant",
-        "download",
-        "train"
-      ],
-      "train_note": "direct_imatrix_quant_fallback:ModuleNotFoundError",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3.6-35B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -274,8 +281,8 @@
     },
     {
       "rank": 4,
-      "slot_label": "4A",
-      "job_id": "job-04",
+      "slot_label": "3B",
+      "job_id": "job-03",
       "slug": "muse-glimmer-1.5-30b",
       "params_b": 27.85,
       "active_b": 27.85,
@@ -366,8 +373,8 @@
     },
     {
       "rank": 8,
-      "slot_label": "8A",
-      "job_id": "job-08",
+      "slot_label": "7B",
+      "job_id": "job-07",
       "slug": "glm-4.7-flash",
       "params_b": 31.22,
       "active_b": 3.0,
@@ -402,11 +409,9 @@
         "Q4_1"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "imatrix",
-      "completed_stages": [
-        "download"
-      ],
-      "train_note": "streaming_large_moe_imatrix_quant",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Super-VL-120B-A12B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -427,14 +432,9 @@
         "Q4_1"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "imatrix",
-      "completed_stages": [
-        "c0_oracle",
-        "dequant",
-        "download",
-        "train"
-      ],
-      "train_note": "streaming_large_moe_imatrix_quant;gguf_ref_fallback:CalledProcessError",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3.8-Flash-Next-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -442,8 +442,8 @@
     },
     {
       "rank": 11,
-      "slot_label": "7B",
-      "job_id": "job-07",
+      "slot_label": "1B",
+      "job_id": "job-01",
       "slug": "gpt-oss-20b",
       "params_b": 20.91,
       "active_b": 3.6,
@@ -465,8 +465,8 @@
     },
     {
       "rank": 12,
-      "slot_label": "8B",
-      "job_id": "job-08",
+      "slot_label": "11B",
+      "job_id": "job-11",
       "slug": "lfm2.5-24b-a2b",
       "params_b": 23.97,
       "active_b": 2.0,
@@ -488,8 +488,8 @@
     },
     {
       "rank": 13,
-      "slot_label": "3B",
-      "job_id": "job-03",
+      "slot_label": "2B",
+      "job_id": "job-02",
       "slug": "qwen3.5-27b",
       "params_b": 27.0,
       "active_b": 27.0,
@@ -532,7 +532,7 @@
     },
     {
       "rank": 15,
-      "slot_label": "4B",
+      "slot_label": "4",
       "job_id": "job-04",
       "slug": "foreman-0.8b-pf",
       "params_b": 0.8,
@@ -550,6 +550,53 @@
       "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Foreman-0.8B-PF-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 16,
+      "slot_label": "11A",
+      "job_id": "job-11",
+      "slug": "minicpm5-15b-a2.5b",
+      "params_b": 15.0,
+      "active_b": 2.5,
+      "bf16_gb": 30.0,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB_AND_SMALL_PASCAL_8G_11G",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 17,
+      "slot_label": "12",
+      "job_id": "job-12",
+      "slug": "minicpm5-2b",
+      "params_b": 2.4,
+      "active_b": 2.4,
+      "bf16_gb": 4.8,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "STARTER_PASCAL_2GB_GT1030_4GB_1050TI",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "",
       "publish_state": "ARMED_PUBLIC_GREEN",
       "gdrive_backed_up": false
     }
