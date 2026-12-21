@@ -303,6 +303,25 @@
       font-family: var(--mono);
       font-size: 0.76rem;
     }
+    .alert-banner {
+      display: none;
+      margin-bottom: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--warn);
+      background: #2a1a04;
+      color: #fde68a;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+    }
+    .alert-banner-title {
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 4px;
+    }
+    .alert-banner-item {
+      margin: 2px 0;
+    }
   </style>
 </head>
 <body>
@@ -320,6 +339,7 @@
     </header>
 
     <div class="error-banner" id="err-banner"></div>
+    <div class="alert-banner" id="watchdog-alert-banner" role="alert"></div>
 
     <section class="kpi-grid" id="kpi-grid" aria-label="Campaign Summary"></section>
 
@@ -331,7 +351,7 @@
 
     <div class="section-head">
       <h2>Model Adaptation Pipeline</h2>
-      <span class="section-note" id="pipeline-order-note">Full-Precision BF16/F32 → QAT-LoRA → Full-Precision imatrix (64 chunks) → Single-Pass Quant → GDrive + HF</span>
+      <span class="section-note" id="pipeline-order-note">Highest-Precision BF16/F32 → QAT-LoRA (merged to BF16) → BF16/F32-Only imatrix (64 chunks) → Single-Pass Pascal Best-Practice Quant → GDrive + HF</span>
     </div>
     <div class="table-wrap">
       <table>
@@ -622,9 +642,26 @@
           po.textContent = d.pipeline_order;
         }
         renderKpis(d);
+        renderWatchdogAlerts(d);
         renderJobs(d);
         renderModels(d);
         document.getElementById("err-banner").style.display = "none";
+      }
+
+      function renderWatchdogAlerts(d) {
+        const box = document.getElementById("watchdog-alert-banner");
+        if (!box) return;
+        const alerts = Array.isArray(d.watchdog_alerts) ? d.watchdog_alerts : [];
+        clearNode(box);
+        if (alerts.length === 0) {
+          box.style.display = "none";
+          return;
+        }
+        box.appendChild(el("div", "alert-banner-title", "WATCHDOG ALERTS (" + alerts.length + ") — ACTION REQUIRED"));
+        for (let i = 0; i < alerts.length; i++) {
+          box.appendChild(el("div", "alert-banner-item", "• " + alerts[i]));
+        }
+        box.style.display = "block";
       }
 
       function showErr(msg) {

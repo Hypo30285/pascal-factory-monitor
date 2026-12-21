@@ -2,28 +2,39 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T00:57:20Z",
+  "generated_utc": "2026-12-21T01:03:08Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
   "read_only": true,
   "auto_publish": true,
   "auto_publish_mode": "ON \u00b7 Z420 AUDIT + LICENSE GATED -> Beer-Gut-Boomer",
-  "pipeline_order": "Full-Precision BF16/F32 -> QAT-LoRA -> Full-Precision imatrix (64 chunks) -> Single-Pass Pascal Quant -> Z420 Audit -> GDrive + HF Publish",
+  "pipeline_order": "Highest-Precision BF16/F32 -> QAT-LoRA (merged to BF16) -> BF16/F32-Only imatrix (64 chunks) -> Single-Pass Pascal Best-Practice Quant -> Z420 Audit -> GDrive + HF Publish",
+  "watchdog_alerts": [
+    "PENDING_STALL: job-05 (europe-west4 a2-highgpu-1g) pending 54m",
+    "PENDING_STALL: job-06 (europe-west4 a2-highgpu-1g) pending 54m",
+    "PENDING_STALL: job-07 (europe-west4 a2-highgpu-1g) pending 54m",
+    "QAT_FALLBACK: 1 nemotron-3.5-lightning-30b-a3b (direct_imatrix_quant_fallback:ValueError)",
+    "QAT_FALLBACK: 3A gemma-4-26b-a4b-it (direct_imatrix_quant_fallback:ValueError)",
+    "QAT_FALLBACK: 11A minicpm5-15b-a2.5b (direct_imatrix_quant_fallback:ValueError)",
+    "QAT_FALLBACK: 12 minicpm5-2b (direct_imatrix_quant_fallback:AcceleratorError)"
+  ],
   "summary": {
     "jobs_total": 11,
     "jobs_running": 7,
     "jobs_pending": 3,
+    "jobs_stalled_pending": 3,
     "jobs_succeeded": 0,
     "jobs_failed": 1,
     "jobs_cancelled": 0,
     "active_gpus": 8,
     "total_gpus": 12,
     "models_total": 17,
-    "models_completed": 1,
-    "models_in_progress": 8,
+    "models_completed": 2,
+    "models_in_progress": 7,
+    "models_qat_fallback": 4,
     "live_rate_usd_hr": 15.88,
-    "est_spend_usd": 17.21
+    "est_spend_usd": 18.74
   },
   "jobs": [
     {
@@ -35,8 +46,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2757.5,
-      "est_cost_usd": 1.69,
+      "elapsed_s": 3105.3,
+      "est_cost_usd": 1.91,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
@@ -52,8 +63,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2739.5,
-      "est_cost_usd": 1.68,
+      "elapsed_s": 3087.3,
+      "est_cost_usd": 1.9,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -69,8 +80,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1050.5,
-      "est_cost_usd": 0.64,
+      "elapsed_s": 1398.3,
+      "est_cost_usd": 0.86,
       "model_slugs": [
         "gemma-4-26b-a4b-it",
         "muse-glimmer-1.5-30b"
@@ -102,7 +113,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 2928.2,
+      "elapsed_s": 3276.0,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "flint-40b-a2.5b"
@@ -118,7 +129,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 2926.1,
+      "elapsed_s": 3273.9,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "qwen3-32b",
@@ -135,7 +146,7 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 1.82,
       "state": "JOB_STATE_PENDING",
-      "elapsed_s": 2924.0,
+      "elapsed_s": 3271.7,
       "est_cost_usd": 0.0,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
@@ -152,8 +163,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2710.5,
-      "est_cost_usd": 3.61,
+      "elapsed_s": 3058.3,
+      "est_cost_usd": 4.08,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -168,8 +179,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2175.5,
-      "est_cost_usd": 0.58,
+      "elapsed_s": 2523.3,
+      "est_cost_usd": 0.67,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -184,8 +195,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2703.5,
-      "est_cost_usd": 1.8,
+      "elapsed_s": 3051.3,
+      "est_cost_usd": 2.03,
       "model_slugs": [
         "minicpm5-15b-a2.5b",
         "lfm2.5-24b-a2b"
@@ -201,8 +212,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.09,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 2199.5,
-      "est_cost_usd": 0.67,
+      "elapsed_s": 2547.3,
+      "est_cost_usd": 0.77,
       "model_slugs": [
         "minicpm5-2b"
       ],
@@ -279,11 +290,12 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "imatrix",
+      "current_stage": "quantize",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
+        "imatrix",
         "train"
       ],
       "train_note": "direct_imatrix_quant_fallback:ValueError",
@@ -631,15 +643,31 @@
         "Q8_0"
       ],
       "z420_execution_engine": "STARTER_PASCAL_2GB_GT1030_4GB_1050TI",
-      "current_stage": "imatrix",
+      "current_stage": "completed",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
-        "train"
+        "imatrix",
+        "quantize",
+        "train",
+        "final_upload"
       ],
       "train_note": "direct_imatrix_quant_fallback:AcceleratorError",
-      "artifacts": [],
+      "artifacts": [
+        {
+          "name": "minicpm5-2b-PF-Q4_K.gguf",
+          "sha256_12": "168a11f857f2"
+        },
+        {
+          "name": "minicpm5-2b-PF-Q6_K.gguf",
+          "sha256_12": "1933c1daff12"
+        },
+        {
+          "name": "minicpm5-2b-PF-Q8_0.gguf",
+          "sha256_12": "f30addfdc9b2"
+        }
+      ],
       "target_hf_repo": "Beer-Gut-Boomer/MiniCPM5-2B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
       "gdrive_backed_up": false
