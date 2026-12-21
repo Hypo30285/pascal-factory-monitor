@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T01:36:09Z",
+  "generated_utc": "2026-12-21T01:37:50Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
@@ -23,10 +23,10 @@
   "summary": {
     "jobs_total": 11,
     "jobs_running": 9,
-    "jobs_pending": 0,
+    "jobs_pending": 1,
     "jobs_stalled_pending": 0,
     "jobs_succeeded": 1,
-    "jobs_failed": 1,
+    "jobs_failed": 0,
     "jobs_cancelled": 0,
     "active_gpus": 10,
     "total_gpus": 12,
@@ -34,15 +34,15 @@
     "total_vram_gb": 336.0,
     "models_total": 17,
     "models_completed": 3,
-    "models_in_progress": 10,
+    "models_in_progress": 8,
     "models_qat_fallback": 8,
     "live_rate_usd_hr": 16.72,
-    "est_spend_usd": 28.08
+    "est_spend_usd": 20.79
   },
   "jobs": [
     {
       "job_id": "job-01",
-      "short_id": "958080",
+      "short_id": "308672",
       "region": "us-central1",
       "machine_type": "a2-highgpu-1g",
       "accelerator_type": "NVIDIA_TESLA_A100",
@@ -50,14 +50,14 @@
       "accelerator_count": 1,
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
-      "state": "JOB_STATE_FAILED",
-      "elapsed_s": 4706.0,
-      "est_cost_usd": 2.89,
+      "state": "JOB_STATE_PENDING",
+      "elapsed_s": 55.1,
+      "est_cost_usd": 0.0,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
       ],
-      "error_summary": "The replica workerpool0-0 exited with a non-zero status of 1. Termination reason: Error. To find out more about why your job exited please c"
+      "error_summary": ""
     },
     {
       "job_id": "job-02",
@@ -70,8 +70,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 5068.4,
-      "est_cost_usd": 3.11,
+      "elapsed_s": 5169.7,
+      "est_cost_usd": 3.17,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -89,8 +89,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3379.4,
-      "est_cost_usd": 2.07,
+      "elapsed_s": 3480.7,
+      "est_cost_usd": 2.14,
       "model_slugs": [
         "gemma-4-26b-a4b-it",
         "muse-glimmer-1.5-30b"
@@ -108,8 +108,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.99,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 138.4,
-      "est_cost_usd": 0.04,
+      "elapsed_s": 239.7,
+      "est_cost_usd": 0.07,
       "model_slugs": [
         "foreman-0.8b-pf"
       ],
@@ -126,8 +126,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1155.4,
-      "est_cost_usd": 0.34,
+      "elapsed_s": 1256.7,
+      "est_cost_usd": 0.37,
       "model_slugs": [
         "flint-40b-a2.5b"
       ],
@@ -144,8 +144,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1125.4,
-      "est_cost_usd": 0.33,
+      "elapsed_s": 1226.7,
+      "est_cost_usd": 0.36,
       "model_slugs": [
         "qwen3-32b",
         "deepseek-r1-distill-qwen-32b"
@@ -163,8 +163,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1228.4,
-      "est_cost_usd": 0.36,
+      "elapsed_s": 1329.7,
+      "est_cost_usd": 0.39,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
         "glm-4.7-flash"
@@ -173,7 +173,7 @@
     },
     {
       "job_id": "job-09",
-      "short_id": "934848",
+      "short_id": "287104",
       "region": "asia-southeast1",
       "machine_type": "a2-highgpu-2g",
       "accelerator_type": "NVIDIA_TESLA_A100",
@@ -182,8 +182,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 5039.4,
-      "est_cost_usd": 6.72,
+      "elapsed_s": 53.7,
+      "est_cost_usd": 0.07,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -191,7 +191,7 @@
     },
     {
       "job_id": "job-10",
-      "short_id": "200256",
+      "short_id": "822528",
       "region": "us-east1",
       "machine_type": "n1-highmem-32",
       "accelerator_type": "NVIDIA_TESLA_T4",
@@ -200,8 +200,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4504.4,
-      "est_cost_usd": 1.2,
+      "elapsed_s": 44.7,
+      "est_cost_usd": 0.01,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -218,8 +218,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 5032.4,
-      "est_cost_usd": 3.35,
+      "elapsed_s": 5133.7,
+      "est_cost_usd": 3.42,
       "model_slugs": [
         "minicpm5-15b-a2.5b",
         "lfm2.5-24b-a2b"
@@ -485,15 +485,12 @@
       "license": "openmdw-1.1",
       "alignment_status": "MIXED_H256_FF32",
       "target_quants": [
-        "Q4_K",
-        "Q4_1"
+        "Q4_K"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "imatrix",
-      "completed_stages": [
-        "download"
-      ],
-      "train_note": "streaming_large_moe_imatrix_quant",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Super-VL-120B-A12B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
@@ -510,15 +507,12 @@
       "license": "apache-2.0",
       "alignment_status": "MIXED_H256_MFF32",
       "target_quants": [
-        "Q4_K",
-        "Q4_1"
+        "Q4_K"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "imatrix",
-      "completed_stages": [
-        "download"
-      ],
-      "train_note": "streaming_large_moe_imatrix_quant",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3.8-Flash-Next-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
