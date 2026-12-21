@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T06:00:35Z",
+  "generated_utc": "2026-12-21T06:10:38Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -28,13 +28,14 @@
     "QAT_FALLBACK: 16D smollm3-3b (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 13A ornith-1.5-35b-a3b (direct_imatrix_quant_fallback:OutOfMemoryError)",
     "QAT_FALLBACK: 20A cellgemma-e4b (direct_imatrix_quant_fallback:OutOfMemoryError)",
-    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 72m",
-    "[COLAB] SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 73m",
-    "[COLAB] SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 71m",
-    "[COLAB] SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 83m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 83m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 80m",
-    "[COLAB] SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 74m"
+    "[COLAB] SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 82m",
+    "[COLAB] SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 83m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 20m",
+    "[COLAB] SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 81m",
+    "[COLAB] SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 93m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 93m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 90m",
+    "[COLAB] SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 84m"
   ],
   "summary": {
     "jobs_total": 20,
@@ -53,7 +54,7 @@
     "models_in_progress": 7,
     "models_qat_fallback": 17,
     "live_rate_usd_hr": 6.42,
-    "est_spend_usd": 57.47
+    "est_spend_usd": 58.54
   },
   "jobs": [
     {
@@ -198,8 +199,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.41,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 4815.3,
-      "est_cost_usd": 5.9,
+      "elapsed_s": 5418.4,
+      "est_cost_usd": 6.64,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -216,8 +217,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3674.3,
-      "est_cost_usd": 0.98,
+      "elapsed_s": 4277.4,
+      "est_cost_usd": 1.14,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -426,8 +427,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1146.3,
-      "est_cost_usd": 0.33,
+      "elapsed_s": 1749.4,
+      "est_cost_usd": 0.51,
       "model_slugs": [
         "mistral-5-nano-95b-a7b-uncensored"
       ],
@@ -471,7 +472,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Lightning-30B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 2,
@@ -511,7 +513,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3.6-35B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 3,
@@ -551,7 +554,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Gemma-4-26B-A4B-it-Pascal-sm61-GGUF",
       "publish_state": "RX_PULLING",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 4,
@@ -588,7 +592,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Muse-Glimmer-1.5-30B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 5,
@@ -628,7 +633,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Flint-40B-A2.5B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 6,
@@ -668,7 +674,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-32B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 7,
@@ -708,7 +715,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-Coder-30B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 8,
@@ -748,7 +756,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/GLM-4.7-Flash-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 9,
@@ -764,16 +773,18 @@
         "Q4_K"
       ],
       "z420_execution_engine": "POLYSTRATA_AND_PF_STRATA_ONLY_GT_44P5_GIB",
-      "current_stage": "quantize",
+      "current_stage": "final_upload",
       "completed_stages": [
         "download",
-        "imatrix"
+        "imatrix",
+        "quantize"
       ],
       "train_note": "streaming_large_moe_imatrix_quant",
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Super-VL-120B-A12B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 10,
@@ -798,7 +809,8 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3.8-Flash-Next-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 11,
@@ -821,7 +833,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/GPT-OSS-20B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 12,
@@ -861,7 +878,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/LFM2.5-24B-A2B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PRIVATE_AMBER",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 13,
@@ -889,7 +907,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3.5-27B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "CPU_HIGHMEM",
+      "colab_active": true,
+      "colab_stage": "starting_worker",
+      "colab_session_id": "colab-lane-mid-8327"
     },
     {
       "rank": 14,
@@ -924,7 +947,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/DeepSeek-R1-Distill-Qwen-32B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 15,
@@ -960,7 +984,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Foreman-0.8B-PF-Pascal-sm61-GGUF",
       "publish_state": "PUBLISHED_PUBLIC",
-      "gdrive_backed_up": true
+      "gdrive_backed_up": true,
+      "moved_to_colab": false
     },
     {
       "rank": 16,
@@ -1000,7 +1025,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/MiniCPM5-15B-A2.5B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 17,
@@ -1045,7 +1071,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/MiniCPM5-2B-Pascal-sm61-GGUF",
       "publish_state": "BLOCKED_PARITY_SCRUB",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 18,
@@ -1071,7 +1098,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen4-35B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "z420-local",
+      "colab_active": true,
+      "colab_stage": "starting_worker",
+      "colab_session_id": "colab-lane-heavy-7476"
     },
     {
       "rank": 19,
@@ -1111,7 +1143,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-14B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 20,
@@ -1156,7 +1189,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-8B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 21,
@@ -1179,7 +1213,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Phi-4-Reasoning-14B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 22,
@@ -1203,7 +1242,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Phi-4-Mini-Reasoning-4B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 23,
@@ -1243,7 +1287,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/DeepSeek-R1-Distill-Qwen-14B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 24,
@@ -1288,7 +1333,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/DeepSeek-R1-Distill-Qwen-7B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 25,
@@ -1333,7 +1379,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-4B-Instruct-2507-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 26,
@@ -1378,7 +1425,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/SmolLM3-3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 27,
@@ -1423,7 +1471,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Qwen3-1.7B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 28,
@@ -1463,7 +1512,8 @@
       ],
       "target_hf_repo": "Beer-Gut-Boomer/Ornith-1.5-35B-A3B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     },
     {
       "rank": 29,
@@ -1487,7 +1537,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Ornith-1.5-9B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 30,
@@ -1517,7 +1572,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Bolt-E4B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "CPU_HIGHMEM",
+      "colab_active": true,
+      "colab_stage": "starting_worker",
+      "colab_session_id": "colab-lane-cpu-q1-2698"
     },
     {
       "rank": 31,
@@ -1541,7 +1601,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Bolt-E2B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 32,
@@ -1565,7 +1630,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Nemotron-3.5-Decision-8B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 33,
@@ -1589,7 +1659,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Inkling-2-Mini-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 34,
@@ -1618,7 +1693,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/CellGemma-E4B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 35,
@@ -1642,7 +1722,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Gemma-4-E4B-Base-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": true,
+      "colab_stage": "starting_worker",
+      "colab_session_id": "colab-lane-fast-7476"
     },
     {
       "rank": 36,
@@ -1666,7 +1751,12 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Gemma-4-E2B-Base-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": true,
+      "colab_lane": "L4",
+      "colab_active": false,
+      "colab_stage": "",
+      "colab_session_id": "colab-lane-gpu-439"
     },
     {
       "rank": 37,
@@ -1692,26 +1782,27 @@
       "artifacts": [],
       "target_hf_repo": "Beer-Gut-Boomer/Mistral-5-Nano-95B-A7B-Uncensored-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PRIVATE_AMBER",
-      "gdrive_backed_up": false
+      "gdrive_backed_up": false,
+      "moved_to_colab": false
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-21T06:00:12Z",
+    "updated_utc": "2026-12-21T06:10:13Z",
     "cu_source": "cli_live",
     "summary": {
-      "cu_balance": 4413.46,
+      "cu_balance": 4412.96,
       "cu_rate_hr": 2.99,
       "cu_reserve_floor": 500.0,
       "active_assignments": 2,
-      "active_sessions": 10,
+      "active_sessions": 11,
       "max_sessions": 3,
       "queue_total": 20,
       "queue_ready": 20,
       "queue_waiting": 0,
       "queue_completed": 0,
       "queue_updated_utc": "2026-12-21T04:42:33Z",
-      "toolchain_count": 2,
-      "toolchain_cache_hits": 2,
+      "toolchain_count": 3,
+      "toolchain_cache_hits": 3,
       "est_total_cu": 0.0,
       "est_z420_saved_cu": 3.31,
       "est_stage_split_saved_cu": 0.0,
@@ -1719,23 +1810,49 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 1,
       "est_makespan_minutes": 63.7,
-      "projected_cu_after": 4413.46,
+      "projected_cu_after": 4413.21,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
-      "z420_vram_used_mib": 738,
+      "z420_vram_used_mib": 799,
       "z420_vram_total_mib": 49152,
       "z420_idle": true
     },
     "alerts": [
-      "SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 72m",
-      "SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 73m",
-      "SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 71m",
-      "SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 83m",
-      "SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 83m",
-      "SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 80m",
-      "SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 74m"
+      "SESSION_STALL: session colab-lane-cpu-q1-8463 heartbeat stale 82m",
+      "SESSION_STALL: session colab-lane-fast-7476 heartbeat stale 83m",
+      "SESSION_STALL: session colab-lane-gpu-439 heartbeat stale 20m",
+      "SESSION_STALL: session colab-lane-gpu-8463 heartbeat stale 81m",
+      "SESSION_STALL: session colab-lane-heavy-7476 heartbeat stale 93m",
+      "SESSION_STALL: session colab-lane-mid-7476 heartbeat stale 93m",
+      "SESSION_STALL: session colab-lane-mid-7956 heartbeat stale 90m",
+      "SESSION_STALL: session colab-lane-mid-8327 heartbeat stale 84m"
     ],
     "sessions": [
+      {
+        "session_id": "colab-lane-cpu-q1-2698",
+        "tier": "CPU_HIGHMEM",
+        "gpu_name": "CPU",
+        "gpu_arch": "cpu",
+        "vram_gb": 0.0,
+        "cpu_tag": "avx2",
+        "isa_detected": [
+          "AVX2",
+          "FMA",
+          "F16C",
+          "BMI2"
+        ],
+        "ram_gb": 51.0,
+        "disk_free_gib": 225.3,
+        "toolchain_tag": "pf_dc_cpu_avx2_v7",
+        "toolchain_cache_hit": false,
+        "active_slug": "nemotron-3.5-bolt-e4b",
+        "stage": "starting_worker",
+        "completed_slugs": [],
+        "pending_slugs": [],
+        "state": "RUNNING",
+        "updated_utc": "2026-12-21T06:01:25Z",
+        "source": "gcs"
+      },
       {
         "session_id": "colab-lane-cpu-q1-439",
         "tier": "CPU_HIGHMEM",
@@ -2538,9 +2655,9 @@
           {
             "index": 1,
             "name": "Quadro P6000",
-            "used_gib": 0.76,
+            "used_gib": 0.85,
             "total_gib": 24.0,
-            "util_pct": 4.0,
+            "util_pct": 47.0,
             "idle": true
           }
         ],
@@ -2559,10 +2676,10 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 1,
       "est_makespan_minutes": 63.7,
-      "projected_cu_after": 4413.46,
+      "projected_cu_after": 4413.21,
       "alerts": [],
-      "toolchain_cache_hits": 2,
-      "updated_utc": "2026-12-21T05:59:29Z"
+      "toolchain_cache_hits": 3,
+      "updated_utc": "2026-12-21T06:09:24Z"
     },
     "toolchains": [
       {
@@ -2570,6 +2687,13 @@
         "tag": "pf_dc_cpu_avx2_v6",
         "size_mb": 8.6,
         "updated_utc": "2026-12-21T04:36:46Z",
+        "format": "tar.gz"
+      },
+      {
+        "name": "pf_dc_cpu_avx2_v7.tar.gz",
+        "tag": "pf_dc_cpu_avx2_v7",
+        "size_mb": 8.6,
+        "updated_utc": "2026-12-21T06:01:21Z",
         "format": "tar.gz"
       },
       {
@@ -2588,13 +2712,13 @@
         "F16C"
       ],
       "idle": true,
-      "vram_used_mib": 738,
+      "vram_used_mib": 799,
       "vram_total_mib": 49152,
       "gpus": [
         {
           "index": 0,
           "name": "Quadro P6000",
-          "temp_c": 36,
+          "temp_c": 35,
           "mem_used_mib": 7,
           "mem_total_mib": 24576,
           "util_pct": 0
@@ -2602,10 +2726,10 @@
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 48,
-          "mem_used_mib": 731,
+          "temp_c": 50,
+          "mem_used_mib": 792,
           "mem_total_mib": 24576,
-          "util_pct": 25
+          "util_pct": 9
         }
       ]
     }

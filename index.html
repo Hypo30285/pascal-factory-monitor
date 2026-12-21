@@ -916,7 +916,26 @@
           const cur = m.current_stage || "queued";
           const doneList = m.completed_stages || [];
           const stLabel = cur === "completed" ? "VERIFIED IN GCS" : cur.replace(/_/g, " ").toUpperCase();
-          tdStage.appendChild(el("span", cur === "completed" ? "badge badge-ok" : (cur === "queued" ? "badge badge-dim" : "badge badge-ro"), stLabel));
+          if (cur !== "completed" && m.moved_to_colab) {
+            if (m.colab_active && m.colab_stage) {
+              tdStage.appendChild(el("span", "badge badge-purple", "COLAB · " + String(m.colab_stage).replace(/_/g, " ").toUpperCase()));
+            } else if (m.colab_active) {
+              tdStage.appendChild(el("span", "badge badge-purple", "COLAB · RUNNING"));
+            } else if (cur === "queued" || !cur) {
+              tdStage.appendChild(el("span", "badge badge-purple", "MOVED TO COLAB"));
+            } else {
+              const bWrap = el("div", "cell-badges");
+              bWrap.appendChild(el("span", "badge badge-ro", stLabel));
+              bWrap.appendChild(el("span", "badge badge-purple", "COLAB"));
+              tdStage.appendChild(bWrap);
+            }
+            const colabParts = [];
+            if (m.colab_lane) colabParts.push(m.colab_lane);
+            if (m.colab_session_id) colabParts.push(m.colab_session_id);
+            tdStage.appendChild(el("div", "model-sub mono", colabParts.length ? ("Colab lane: " + colabParts.join(" · ")) : "Transferred to #colab queue"));
+          } else {
+            tdStage.appendChild(el("span", cur === "completed" ? "badge badge-ok" : (cur === "queued" ? "badge badge-dim" : "badge badge-ro"), stLabel));
+          }
           const pips = el("div", "stage-steps");
           for (let s = 0; s < STAGE_ORDER.length; s++) {
             const key = STAGE_ORDER[s];
