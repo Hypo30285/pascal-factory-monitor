@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T02:08:31Z",
+  "generated_utc": "2026-12-21T02:15:14Z",
   "hard_cutoff_utc": "2026-12-21T04:35:00Z",
   "hard_cutoff_est": "2026-12-20 23:35 EST",
   "max_budget_usd": 295.0,
@@ -23,23 +23,23 @@
     "QAT_FALLBACK: 12 minicpm5-2b (direct_imatrix_quant_fallback:AcceleratorError)"
   ],
   "summary": {
-    "jobs_total": 11,
-    "jobs_running": 8,
+    "jobs_total": 17,
+    "jobs_running": 7,
     "jobs_pending": 0,
     "jobs_stalled_pending": 0,
-    "jobs_succeeded": 3,
+    "jobs_succeeded": 4,
     "jobs_failed": 0,
     "jobs_cancelled": 0,
-    "active_gpus": 9,
-    "total_gpus": 12,
-    "active_vram_gb": 240.0,
-    "total_vram_gb": 336.0,
-    "models_total": 17,
-    "models_completed": 6,
-    "models_in_progress": 8,
+    "active_gpus": 8,
+    "total_gpus": 20,
+    "active_vram_gb": 224.0,
+    "total_vram_gb": 656.0,
+    "models_total": 29,
+    "models_completed": 7,
+    "models_in_progress": 7,
     "models_qat_fallback": 10,
-    "live_rate_usd_hr": 13.73,
-    "est_spend_usd": 29.28
+    "live_rate_usd_hr": 12.68,
+    "est_spend_usd": 30.74
   },
   "jobs": [
     {
@@ -53,8 +53,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1732.5,
-      "est_cost_usd": 1.06,
+      "elapsed_s": 2135.1,
+      "est_cost_usd": 1.31,
       "model_slugs": [
         "nemotron-3.5-lightning-30b-a3b",
         "gpt-oss-20b"
@@ -72,8 +72,8 @@
       "total_vram_gb": 40.0,
       "spot_rate_usd_hr": 2.21,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 7010.5,
-      "est_cost_usd": 4.3,
+      "elapsed_s": 7413.1,
+      "est_cost_usd": 4.55,
       "model_slugs": [
         "qwen3.6-35b-a3b",
         "qwen3.5-27b"
@@ -110,8 +110,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.4,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 668.5,
-      "est_cost_usd": 0.07,
+      "elapsed_s": 1071.1,
+      "est_cost_usd": 0.12,
       "model_slugs": [
         "foreman-0.8b-pf"
       ],
@@ -127,9 +127,9 @@
       "accelerator_count": 1,
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
-      "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3097.5,
-      "est_cost_usd": 0.9,
+      "state": "JOB_STATE_SUCCEEDED",
+      "elapsed_s": 3255.0,
+      "est_cost_usd": 0.95,
       "model_slugs": [
         "flint-40b-a2.5b"
       ],
@@ -146,8 +146,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3067.5,
-      "est_cost_usd": 0.89,
+      "elapsed_s": 3470.1,
+      "est_cost_usd": 1.01,
       "model_slugs": [
         "qwen3-32b",
         "deepseek-r1-distill-qwen-32b"
@@ -165,8 +165,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 1.05,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 3170.5,
-      "est_cost_usd": 0.92,
+      "elapsed_s": 3573.1,
+      "est_cost_usd": 1.04,
       "model_slugs": [
         "qwen3-coder-30b-a3b",
         "glm-4.7-flash"
@@ -184,8 +184,8 @@
       "total_vram_gb": 80.0,
       "spot_rate_usd_hr": 4.8,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1894.5,
-      "est_cost_usd": 2.53,
+      "elapsed_s": 2297.1,
+      "est_cost_usd": 3.06,
       "model_slugs": [
         "nemotron-3.5-super-vl-120b-a12b"
       ],
@@ -202,8 +202,8 @@
       "total_vram_gb": 16.0,
       "spot_rate_usd_hr": 0.96,
       "state": "JOB_STATE_RUNNING",
-      "elapsed_s": 1885.5,
-      "est_cost_usd": 0.5,
+      "elapsed_s": 2288.1,
+      "est_cost_usd": 0.61,
       "model_slugs": [
         "qwen3.8-flash-next"
       ],
@@ -243,6 +243,120 @@
       "est_cost_usd": 0.79,
       "model_slugs": [
         "minicpm5-2b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-13",
+      "short_id": "",
+      "region": "us-west1",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 4.41,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "qwen4-35b-a3b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-14",
+      "short_id": "",
+      "region": "us-west3",
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "qwen3-14b",
+        "qwen3-8b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-15",
+      "short_id": "",
+      "region": "us-west1",
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "phi-4-reasoning-14b",
+        "phi-4-mini-reasoning-4b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-16",
+      "short_id": "",
+      "region": "us-west4",
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "deepseek-r1-distill-qwen-14b",
+        "deepseek-r1-distill-qwen-7b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-17",
+      "short_id": "",
+      "region": "us-west3",
+      "machine_type": "a2-highgpu-1g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
+      "accelerator_count": 1,
+      "total_vram_gb": 40.0,
+      "spot_rate_usd_hr": 2.21,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "qwen3-4b-instruct-2507",
+        "smollm3-3b",
+        "qwen3-1.7b"
+      ],
+      "error_summary": ""
+    },
+    {
+      "job_id": "job-18",
+      "short_id": "",
+      "region": "us-west4",
+      "machine_type": "a2-highgpu-2g",
+      "accelerator_type": "NVIDIA_TESLA_A100",
+      "gpu_short": "A100",
+      "accelerator_count": 2,
+      "total_vram_gb": 80.0,
+      "spot_rate_usd_hr": 4.41,
+      "state": "NOT_SUBMITTED",
+      "elapsed_s": 0.0,
+      "est_cost_usd": 0.0,
+      "model_slugs": [
+        "ornith-1.5-35b-a3b",
+        "ornith-1.5-9b"
       ],
       "error_summary": ""
     }
@@ -396,17 +510,27 @@
         "Q6_K"
       ],
       "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
-      "current_stage": "final_upload",
+      "current_stage": "completed",
       "completed_stages": [
         "c0_oracle",
         "dequant",
         "download",
+        "final_upload",
         "imatrix",
         "quantize",
         "train"
       ],
       "train_note": "direct_imatrix_quant_fallback:ValueError",
-      "artifacts": [],
+      "artifacts": [
+        {
+          "name": "flint-40b-a2.5b-PF-Q4_K.gguf",
+          "sha256_12": "8f1ba4c3e58c"
+        },
+        {
+          "name": "flint-40b-a2.5b-PF-Q6_K.gguf",
+          "sha256_12": "2d5f54d84cb3"
+        }
+      ],
       "target_hf_repo": "Beer-Gut-Boomer/Flint-40B-A2.5B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
       "gdrive_backed_up": false
@@ -769,6 +893,289 @@
         }
       ],
       "target_hf_repo": "Beer-Gut-Boomer/MiniCPM5-2B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 18,
+      "slot_label": "13",
+      "job_id": "job-13",
+      "slug": "qwen4-35b-a3b",
+      "params_b": 35.0,
+      "active_b": 3.0,
+      "bf16_gb": 112.8,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Qwen4-35B-A3B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 19,
+      "slot_label": "14A",
+      "job_id": "job-14",
+      "slug": "qwen3-14b",
+      "params_b": 14.77,
+      "active_b": 14.77,
+      "bf16_gb": 29.5,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Qwen3-14B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 20,
+      "slot_label": "14B",
+      "job_id": "job-14",
+      "slug": "qwen3-8b",
+      "params_b": 8.19,
+      "active_b": 8.19,
+      "bf16_gb": 16.4,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Qwen3-8B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 21,
+      "slot_label": "15A",
+      "job_id": "job-15",
+      "slug": "phi-4-reasoning-14b",
+      "params_b": 14.66,
+      "active_b": 14.66,
+      "bf16_gb": 29.3,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Phi-4-Reasoning-14B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 22,
+      "slot_label": "15B",
+      "job_id": "job-15",
+      "slug": "phi-4-mini-reasoning-4b",
+      "params_b": 3.84,
+      "active_b": 3.84,
+      "bf16_gb": 7.7,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Phi-4-Mini-Reasoning-4B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 23,
+      "slot_label": "16A",
+      "job_id": "job-16",
+      "slug": "deepseek-r1-distill-qwen-14b",
+      "params_b": 14.77,
+      "active_b": 14.77,
+      "bf16_gb": 29.5,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/DeepSeek-R1-Distill-Qwen-14B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 24,
+      "slot_label": "16B",
+      "job_id": "job-16",
+      "slug": "deepseek-r1-distill-qwen-7b",
+      "params_b": 7.62,
+      "active_b": 7.62,
+      "bf16_gb": 15.2,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/DeepSeek-R1-Distill-Qwen-7B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 25,
+      "slot_label": "17A",
+      "job_id": "job-17",
+      "slug": "qwen3-4b-instruct-2507",
+      "params_b": 4.02,
+      "active_b": 4.02,
+      "bf16_gb": 8.0,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Qwen3-4B-Instruct-2507-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 26,
+      "slot_label": "17B",
+      "job_id": "job-17",
+      "slug": "smollm3-3b",
+      "params_b": 3.08,
+      "active_b": 3.08,
+      "bf16_gb": 6.2,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/SmolLM3-3B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 27,
+      "slot_label": "17C",
+      "job_id": "job-17",
+      "slug": "qwen3-1.7b",
+      "params_b": 1.72,
+      "active_b": 1.72,
+      "bf16_gb": 3.4,
+      "license": "apache-2.0",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Qwen3-1.7B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 28,
+      "slot_label": "18A",
+      "job_id": "job-18",
+      "slug": "ornith-1.5-35b-a3b",
+      "params_b": 35.95,
+      "active_b": 3.0,
+      "bf16_gb": 71.9,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Ornith-1.5-35B-A3B-Pascal-sm61-GGUF",
+      "publish_state": "ARMED_PUBLIC_GREEN",
+      "gdrive_backed_up": false
+    },
+    {
+      "rank": 29,
+      "slot_label": "18B",
+      "job_id": "job-18",
+      "slug": "ornith-1.5-9b",
+      "params_b": 9.65,
+      "active_b": 9.65,
+      "bf16_gb": 19.3,
+      "license": "mit",
+      "alignment_status": "256_CLEAN",
+      "target_quants": [
+        "Q4_K",
+        "Q6_K",
+        "Q8_0"
+      ],
+      "z420_execution_engine": "IN_VRAM_LE_44P5_GIB",
+      "current_stage": "queued",
+      "completed_stages": [],
+      "train_note": "",
+      "artifacts": [],
+      "target_hf_repo": "Beer-Gut-Boomer/Ornith-1.5-9B-Pascal-sm61-GGUF",
       "publish_state": "ARMED_PUBLIC_GREEN",
       "gdrive_backed_up": false
     }
