@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-22T03:56:55Z",
+  "generated_utc": "2026-12-22T04:26:13Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -1173,7 +1173,7 @@
         }
       ],
       "target_hf_repo": "Beer-Gut-Boomer/MiniCPM5-15B-A2.5B-Pascal-sm61-GGUF",
-      "publish_state": "ARMED_PUBLIC_GREEN",
+      "publish_state": "TX_UPLOADING_HF",
       "gdrive_backed_up": false,
       "moved_to_colab": false
     },
@@ -2458,7 +2458,7 @@
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-22T03:55:31Z",
+    "updated_utc": "2026-12-22T04:24:48Z",
     "cu_source": "cli_live",
     "summary": {
       "cu_balance": 3000.0,
@@ -2484,7 +2484,7 @@
       "projected_cu_after": 3000.0,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
-      "z420_vram_used_mib": 3663,
+      "z420_vram_used_mib": 3666,
       "z420_vram_total_mib": 49152,
       "z420_idle": true
     },
@@ -3532,25 +3532,34 @@
       "projected_cu_after": 3000.0,
       "alerts": [],
       "toolchain_cache_hits": 15,
-      "updated_utc": "2026-12-22T03:55:13Z"
+      "updated_utc": "2026-12-22T04:24:43Z"
     },
     "watchdog": {
       "schema": "pascal_factory.colab_watchdog_state.v1",
-      "status": "HEALTHY",
-      "checked_utc": "2026-12-22T03:56:41Z",
+      "status": "ACTION_TAKEN",
+      "checked_utc": "2026-12-22T04:24:34Z",
       "stale_min": 5.0,
       "cu_floor": 500.0,
       "cu_balance": 3000.0,
-      "scheduler_active": true,
-      "scheduler_state_age_sec": 20.9,
+      "scheduler_active": false,
+      "scheduler_state_age_sec": 120.9,
       "active_sessions": [],
       "active_session_count": 0,
-      "actions_taken": [],
-      "alerts": []
+      "actions_taken": [
+        {
+          "action": "RESTART_SCHEDULER",
+          "reason": "service_inactive",
+          "ok": true,
+          "dry_run": false
+        }
+      ],
+      "alerts": [
+        "RESTART_SCHEDULER:service_inactive:ok=True"
+      ]
     },
     "local_agent": {
       "schema": "pascal_factory.colab_local_agent_state.v1",
-      "updated_utc": "2026-12-22T03:56:38Z",
+      "updated_utc": "2026-12-22T04:25:35Z",
       "status": "HEALTHY",
       "frontier_tokens_used": 0,
       "llm_model": "pf-colab-ops-minicpm5-2b-q8",
@@ -3569,7 +3578,7 @@
       },
       "scheduler_active": true,
       "scheduler_idle_clean": false,
-      "scheduler_state_age_s": 21,
+      "scheduler_state_age_s": 20,
       "active_sessions": [],
       "cu_balance": 3000.0,
       "cu_floor": 500.0,
@@ -3715,7 +3724,7 @@
         "F16C"
       ],
       "idle": true,
-      "vram_used_mib": 3663,
+      "vram_used_mib": 3666,
       "vram_total_mib": 49152,
       "gpus": [
         {
@@ -3729,8 +3738,8 @@
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 39,
-          "mem_used_mib": 712,
+          "temp_c": 38,
+          "mem_used_mib": 715,
           "mem_total_mib": 24576,
           "util_pct": 0
         }
@@ -3739,21 +3748,30 @@
   },
   "colab_watchdog": {
     "schema": "pascal_factory.colab_watchdog_state.v1",
-    "status": "HEALTHY",
-    "checked_utc": "2026-12-22T03:56:41Z",
+    "status": "ACTION_TAKEN",
+    "checked_utc": "2026-12-22T04:24:34Z",
     "stale_min": 5.0,
     "cu_floor": 500.0,
     "cu_balance": 3000.0,
-    "scheduler_active": true,
-    "scheduler_state_age_sec": 20.9,
+    "scheduler_active": false,
+    "scheduler_state_age_sec": 120.9,
     "active_sessions": [],
     "active_session_count": 0,
-    "actions_taken": [],
-    "alerts": []
+    "actions_taken": [
+      {
+        "action": "RESTART_SCHEDULER",
+        "reason": "service_inactive",
+        "ok": true,
+        "dry_run": false
+      }
+    ],
+    "alerts": [
+      "RESTART_SCHEDULER:service_inactive:ok=True"
+    ]
   },
   "colab_local_agent": {
     "schema": "pascal_factory.colab_local_agent_state.v1",
-    "updated_utc": "2026-12-22T03:56:38Z",
+    "updated_utc": "2026-12-22T04:25:35Z",
     "status": "HEALTHY",
     "frontier_tokens_used": 0,
     "llm_model": "pf-colab-ops-minicpm5-2b-q8",
@@ -3772,7 +3790,7 @@
     },
     "scheduler_active": true,
     "scheduler_idle_clean": false,
-    "scheduler_state_age_s": 21,
+    "scheduler_state_age_s": 20,
     "active_sessions": [],
     "cu_balance": 3000.0,
     "cu_floor": 500.0,
