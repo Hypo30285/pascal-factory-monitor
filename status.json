@@ -2,7 +2,7 @@
   "schema": "pascal_factory.cloud_monitor.v1",
   "title": "Pascal Factory by Beer_Gut_Boomer \u2014 Cloud Adaptation Monitor",
   "campaign_id": "blitz-2026-12-20",
-  "generated_utc": "2026-12-21T23:38:01Z",
+  "generated_utc": "2026-12-22T00:04:37Z",
   "hard_cutoff_utc": "2026-12-21T04:54:00Z",
   "hard_cutoff_est": "2026-12-20 23:54 EST",
   "max_budget_usd": 295.0,
@@ -2458,10 +2458,10 @@
     }
   ],
   "colab": {
-    "updated_utc": "2026-12-21T23:36:48Z",
+    "updated_utc": "2026-12-22T00:03:23Z",
     "cu_source": "cli_live",
     "summary": {
-      "cu_balance": 4394.96,
+      "cu_balance": 4394.85,
       "cu_rate_hr": 0.26,
       "cu_reserve_floor": 500.0,
       "active_assignments": 1,
@@ -2481,7 +2481,7 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 0,
       "est_makespan_minutes": 0.0,
-      "projected_cu_after": 4394.96,
+      "projected_cu_after": 4394.85,
       "v100_policy": "BANNED",
       "z420_gpus_total": 2,
       "z420_vram_used_mib": 3655,
@@ -3536,20 +3536,20 @@
       "job_type": "auto",
       "gcs_imatrix_ready_count": 0,
       "est_makespan_minutes": 0.0,
-      "projected_cu_after": 4394.96,
+      "projected_cu_after": 4394.85,
       "alerts": [],
       "toolchain_cache_hits": 15,
-      "updated_utc": "2026-12-21T23:36:41Z"
+      "updated_utc": "2026-12-22T00:03:07Z"
     },
     "watchdog": {
       "schema": "pascal_factory.colab_watchdog_state.v1",
       "status": "HEALTHY",
-      "checked_utc": "2026-12-21T23:37:23Z",
+      "checked_utc": "2026-12-22T00:03:13Z",
       "stale_min": 5.0,
       "cu_floor": 500.0,
-      "cu_balance": 4394.96,
+      "cu_balance": 4394.85,
       "scheduler_active": true,
-      "scheduler_state_age_sec": 1.2,
+      "scheduler_state_age_sec": 26.2,
       "active_sessions": [
         {
           "session_id": "pf-gcs-gdrive-backbone",
@@ -3573,7 +3573,7 @@
     },
     "local_agent": {
       "schema": "pascal_factory.colab_local_agent_state.v1",
-      "updated_utc": "2026-12-21T23:36:32Z",
+      "updated_utc": "2026-12-22T00:01:38Z",
       "status": "HEALTHY",
       "frontier_tokens_used": 0,
       "llm_model": "pf-colab-ops-minicpm5-2b-q8",
@@ -3588,15 +3588,15 @@
         "mem_used_mib": 2943,
         "mem_free_mib": 21495,
         "gpu_util_pct": 0,
-        "temp_c": 41
+        "temp_c": 42
       },
       "scheduler_active": true,
       "scheduler_idle_clean": false,
-      "scheduler_state_age_s": 22,
+      "scheduler_state_age_s": 4,
       "active_sessions": [
         "pf-gcs-gdrive-backbone"
       ],
-      "cu_balance": 4394.96,
+      "cu_balance": 4394.85,
       "cu_floor": 500.0,
       "bundle_status": "in_sync",
       "anomalies": [],
@@ -3746,7 +3746,7 @@
         {
           "index": 0,
           "name": "Quadro P6000",
-          "temp_c": 40,
+          "temp_c": 39,
           "mem_used_mib": 2943,
           "mem_total_mib": 24576,
           "util_pct": 0
@@ -3754,7 +3754,7 @@
         {
           "index": 1,
           "name": "Quadro P6000",
-          "temp_c": 41,
+          "temp_c": 40,
           "mem_used_mib": 712,
           "mem_total_mib": 24576,
           "util_pct": 0
@@ -3765,12 +3765,12 @@
   "colab_watchdog": {
     "schema": "pascal_factory.colab_watchdog_state.v1",
     "status": "HEALTHY",
-    "checked_utc": "2026-12-21T23:37:23Z",
+    "checked_utc": "2026-12-22T00:03:13Z",
     "stale_min": 5.0,
     "cu_floor": 500.0,
-    "cu_balance": 4394.96,
+    "cu_balance": 4394.85,
     "scheduler_active": true,
-    "scheduler_state_age_sec": 1.2,
+    "scheduler_state_age_sec": 26.2,
     "active_sessions": [
       {
         "session_id": "pf-gcs-gdrive-backbone",
@@ -3794,7 +3794,7 @@
   },
   "colab_local_agent": {
     "schema": "pascal_factory.colab_local_agent_state.v1",
-    "updated_utc": "2026-12-21T23:36:32Z",
+    "updated_utc": "2026-12-22T00:01:38Z",
     "status": "HEALTHY",
     "frontier_tokens_used": 0,
     "llm_model": "pf-colab-ops-minicpm5-2b-q8",
@@ -3809,15 +3809,15 @@
       "mem_used_mib": 2943,
       "mem_free_mib": 21495,
       "gpu_util_pct": 0,
-      "temp_c": 41
+      "temp_c": 42
     },
     "scheduler_active": true,
     "scheduler_idle_clean": false,
-    "scheduler_state_age_s": 22,
+    "scheduler_state_age_s": 4,
     "active_sessions": [
       "pf-gcs-gdrive-backbone"
     ],
-    "cu_balance": 4394.96,
+    "cu_balance": 4394.85,
     "cu_floor": 500.0,
     "bundle_status": "in_sync",
     "anomalies": [],
